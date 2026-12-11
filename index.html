@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agência Gestão e Tecnologia</title>
-<meta name="claude:search" content="Site de uma empresa de tecnologia, gestão e inteligência artificial que reúne várias marcas. Abre com uma central de comando: mapa escuro da região com cidades atendidas, clima e população em tempo real, e as marcas ligadas à sede. Depois mostra o ramo de atuação, IA, integrações, ferramentas, marcas e contato. Visual futurista azul-noite com verde-água.">
+<meta name="claude:search" content="Site comercial de uma empresa de tecnologia, gestão e IA de Coromandel/MG. Abre com promessa de vendas, botões para pedir amostra no WhatsApp e um painel ao vivo. Depois: antes e depois, sete soluções, IA, mapa ao vivo com clima e satélites, marcas próprias, clientes, história, como funciona, três planos, perguntas e formulário que vira mensagem no WhatsApp. Visual azul-noite com verde-água.">
 <meta name="description" content="Agência Gestão e Tecnologia: tecnologia, gestão e inteligência artificial em Coromandel/MG. Dona das marcas Pingou, Vazei, FluxoViral, Sariema Notícias, Pulso Eleitoral, Agência Coro, ZapCoro e Radar BR-365.">
 <meta name="theme-color" content="#0B1A2B">
 <link rel="icon" href="marca/favicon.png" type="image/png">
@@ -163,6 +163,102 @@ footer a{color:#cfe0ee}
 @media (max-width:1060px){.brands{grid-template-columns:repeat(2,minmax(0,1fr))}.tl,.areas{grid-template-columns:repeat(2,minmax(0,1fr))}.cc{grid-template-columns:minmax(0,1fr) 280px}}
 @media (max-width:860px){.hero .top,.about,.contact .wrap,.ai .wrap{grid-template-columns:minmax(0,1fr)}.links{display:none}nav .btn{margin-left:auto}.cc{grid-template-columns:minmax(0,1fr)}.side{border-left:0;border-top:1px solid var(--line);max-height:none}.cities{max-height:300px}#mapa{height:420px}}
 @media (max-width:600px){.brands,.tl,.areas{grid-template-columns:minmax(0,1fr)}.list div{grid-template-columns:minmax(0,1fr);gap:2px}.logo img{height:32px}nav .btn{padding:0 14px;min-height:42px}#mapa{height:360px}.net{height:340px}.kp strong{font-size:21px}}
+
+/* versão comercial (estrutura de vendas da Agência Coro, com a pele da Agência Gestão e Tecnologia) */
+.eyebrow{font:600 13px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin:0 0 12px}
+.hero-g{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center}
+.hero h1{font-size:clamp(36px,5.2vw,66px)}
+.hero h1 span{display:block}
+.lead{color:var(--soft);font-size:18px;max-width:58ch;margin-top:16px}
+.btn.big{min-height:54px;padding:0 26px;font-size:17px}
+.checks{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-wrap:wrap;gap:8px 20px;color:#cfe0ee;font-size:15px}
+.checks li::before{content:"✓";color:var(--teal);font-weight:700;margin-right:8px}
+.live-card{border:1px solid var(--line);border-radius:20px;background:linear-gradient(160deg,#12294a,#0d1f33);padding:18px;box-shadow:0 30px 80px #0008,0 0 0 1px #2dd4bf14}
+.lc-top{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--soft);margin-bottom:12px}
+.lc-top b{color:#fff}
+.lc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.lc-grid div{background:#0b1a2bb3;border:1px solid var(--line);border-radius:12px;padding:12px}
+.lc-grid strong{display:block;font-size:clamp(22px,2.4vw,30px);color:#fff;line-height:1.1}
+.lc-grid span{font-size:13px;color:var(--soft)}
+.lc-feed{margin-top:12px;display:grid;gap:8px}
+.lc-feed p{display:flex;gap:10px;align-items:center;font-size:14px;background:#ffffff06;border-radius:10px;padding:9px 10px;color:#d6e4f0}
+.tg{font-style:normal;font:600 11.5px Inter;padding:3px 8px;border-radius:99px;flex:none}
+.tg.ok{background:#2dd4bf26;color:#5eead4}.tg.ia{background:#a78bfa26;color:#c4b5fd}.tg.nv{background:#f5b83d26;color:#f7cd72}
+.lc-link{display:inline-block;margin-top:12px;color:var(--teal);font-weight:600;text-decoration:none}
+.stats{border-block:1px solid var(--line);background:var(--bg2);padding:22px max(5vw,16px)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.stats strong{display:block;font:800 clamp(28px,3vw,40px)/1 Archivo;font-stretch:118%;color:var(--teal)}
+.stats span{font-size:14px;color:var(--soft)}
+.ba{display:grid;gap:10px}
+.ba-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.ba-row p{border-radius:14px;padding:16px 18px;font-size:16px}
+.antes{background:#ffffff06;color:#9db2c7;border:1px solid var(--line)}
+.antes::before{content:"Hoje  ";font-weight:700;color:#f87171}
+.depois{background:#2dd4bf14;border:1px solid #2dd4bf40;color:#eafffb}
+.depois::before{content:"Com a gente  ";font-weight:700;color:var(--teal)}
+.cta.center{justify-content:center;margin-top:28px}
+.sols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.sol{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.sol.first{grid-column:span 2;background:linear-gradient(135deg,#0f2a44,#0f2238);border-color:#2dd4bf55}
+.stag{font:600 12.5px "JetBrains Mono";color:var(--teal)}
+.sol h3{font-family:Archivo;font-weight:800;font-stretch:110%;font-size:22px}
+.sol p{color:var(--soft);font-size:15.5px}
+.sol ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:15px}
+.sol li::before{content:"✓";color:var(--teal);margin-right:8px;font-weight:700}
+.sol .more,.brand a.more{margin-top:auto;font-weight:600;color:var(--teal);text-decoration:none;min-height:32px;display:flex;align-items:center}
+.cl{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.cl div{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#ffffff04}
+.cl b{display:block;font-size:15.5px}
+.cl span{font-size:13px;color:var(--soft)}
+.daqui{background:linear-gradient(180deg,var(--bg),#0c2236)}
+.pts{display:grid;gap:12px;margin-top:20px}
+.pts div{border-left:3px solid var(--teal);padding-left:14px}
+.pts b{display:block}
+.pts span{color:var(--soft);font-size:15px}
+.tline{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:x}
+.tline li{border-top:3px solid var(--teal);padding-top:14px}
+.tline b{font:800 24px Archivo;font-stretch:118%;color:#fff}
+.tline p{color:var(--soft);font-size:15px;margin-top:6px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.steps div{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:20px}
+.steps i{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--teal);color:#062421;font:800 18px Archivo;font-style:normal;margin-bottom:12px}
+.steps p{color:var(--soft);font-size:15px;margin-top:6px}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
+.plan{position:relative;background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:12px}
+.plan.top{border:2px solid var(--teal);background:linear-gradient(180deg,#123150,#0f2238);box-shadow:0 20px 60px #2dd4bf1f}
+.plan h3{font-family:Archivo;font-weight:800;font-stretch:118%;font-size:28px}
+.plan p{color:var(--soft)}
+.plan ul{list-style:none;padding:0;margin:0 0 8px;display:grid;gap:8px}
+.plan li::before{content:"✓";color:var(--teal);margin-right:8px;font-weight:700}
+.plan .btn{margin-top:auto}
+.badge{position:absolute;top:-13px;left:24px;background:var(--teal);color:#062421;font:700 12.5px Inter;padding:4px 12px;border-radius:99px}
+.limit{margin-top:18px;border:1px dashed #f5b83d80;border-radius:14px;padding:14px 18px;color:#f3dfb0}
+.limit a{color:var(--amber);font-weight:600}
+.faqw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,4vw,56px)}
+.faq details{border-bottom:1px solid var(--line);padding:4px 0}
+.faq summary{cursor:pointer;font-weight:600;font-size:17px;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::after{content:"+";color:var(--teal);font-size:22px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq p{color:var(--soft);padding-bottom:14px}
+.contact .small{font-size:14px;margin-top:8px}
+.ways{margin-top:20px}
+.way{display:block}
+.form{background:#0B1A2B;color:#fff;border-radius:18px;padding:22px;display:grid;gap:12px}
+.form label{display:grid;gap:6px;font-size:14px;font-weight:600;color:#cfe0ee}
+.form input,.form select,.form textarea{font:16px Inter;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0f2238;color:#fff;width:100%}
+.form .btn{background:var(--teal);color:#062421;width:100%}
+.form .btn:hover{background:#5eead4}
+.techs{padding:22px max(5vw,16px);border-top:1px solid var(--line)}
+.techs .wrap{display:flex;gap:10px 24px;flex-wrap:wrap;align-items:center}
+.techs span{font:600 12.5px Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.techs p{color:#cfe0ee;font-size:15px}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:1200;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 30px #0007}
+.wa-float svg{width:32px;height:32px}
+.embed nav,.embed>header,.embed>section:not(#aovivo):not(#satelites),.embed footer,.embed .wa-float,.embed #aovivo .head{display:none}
+.embed #aovivo{padding:12px}
+@media (max-width:1060px){.sols{grid-template-columns:repeat(2,minmax(0,1fr))}.tline,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){.hero-g,.faqw{grid-template-columns:minmax(0,1fr)}.plans{grid-template-columns:minmax(0,1fr)}.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.sols,.tline,.steps{grid-template-columns:minmax(0,1fr)}.sol.first{grid-column:auto}.ba-row{grid-template-columns:minmax(0,1fr)}.lead{font-size:16.5px}.btn.big{width:100%}nav .btn{font-size:14px}}
 </style>
 </head>
 <body>
@@ -170,32 +266,94 @@ footer a{color:#cfe0ee}
 <nav>
   <div class="wrap">
     <a class="logo" href="#inicio"><img src="marca/logo-branco.png" alt="Agência Gestão e Tecnologia"></a>
-    <div class="links"><a href="#central">Central</a><a href="#satelites">Satélites</a><a href="#atuacao">Atuação</a><a href="#ia">IA</a><a href="#marcas">Marcas</a><a href="#ferramentas">Ferramentas</a><a href="painel.html">Área da equipe</a></div>
-    <a class="btn go" href="#contato">Fale com a gente</a>
+    <div class="links"><a href="#solucoes">Soluções</a><a href="#aovivo">Ao vivo</a><a href="#marcas">Marcas</a><a href="#como">Como funciona</a><a href="#planos">Como contratar</a><a href="#contato">Contato</a></div>
+    <a class="btn go" href="#contato">Quero minha amostra</a>
   </div>
 </nav>
 
 <header class="hero band grid-bg" id="inicio">
-  <div class="wrap">
-    <div class="top">
-      <div>
-        <h1>Tecnologia, gestão e <span>inteligência artificial</span> conectando o seu negócio a tudo</h1>
-        <p>Somos a empresa por trás de oito marcas. Criamos sistemas, aplicativos, robôs com IA e cobrança automática, e acompanhamos cada cidade que atendemos em tempo real.</p>
-        <div class="cta">
-          <a class="btn go" href="https://wa.me/5534997211050?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Ag%C3%AAncia%20Gest%C3%A3o%20e%20Tecnologia">Pedir uma proposta</a>
-          <a class="btn ghost" href="#central">Ver a central ao vivo</a>
-        </div>
+  <div class="wrap hero-g">
+    <div>
+      <p class="eyebrow">Coromandel/MG · Tecnologia, gestão e IA</p>
+      <h1>Tecnologia que vende. <span>IA que trabalha por você.</span></h1>
+      <p class="lead">Enquanto você responde cliente na mão, o concorrente já fechou a venda. A gente coloca site, atendimento com IA, cobrança automática e robôs trabalhando 24 horas pela sua empresa.</p>
+      <div class="cta">
+        <a class="btn go big" href="#contato">Quero ver a minha amostra</a>
+        <a class="btn ghost big" href="#solucoes">Ver soluções</a>
       </div>
-      <div>
-        <div class="live"><i class="dot"></i><span>Central ao vivo · <b class="mono" id="relogio">--:--:--</b> em Brasília</span></div>
-        <div class="kp" aria-label="Números ao vivo">
-          <div><strong class="mono" id="k-temp">--</strong><span>agora em Coromandel</span></div>
-          <div><strong class="mono" id="k-pop">--</strong><span>pessoas na região</span></div>
-          <div><strong class="mono">8</strong><span>marcas conectadas</span></div>
-        </div>
+      <ul class="checks">
+        <li>Amostra funcionando antes de fechar</li>
+        <li>Conversa sem compromisso</li>
+        <li>Gente daqui, atendimento olho no olho</li>
+      </ul>
+    </div>
+    <div class="live-card" aria-label="Painel ao vivo">
+      <div class="lc-top"><span class="live"><i class="dot"></i>plataforma · ao vivo</span><b class="mono" id="relogio">--:--:--</b></div>
+      <div class="lc-grid">
+        <div><strong class="mono" id="k-temp">--</strong><span>agora em Coromandel</span></div>
+        <div><strong class="mono" id="k-sat">--</strong><span>satélites sobre a cidade</span></div>
+        <div><strong class="mono" id="k-pop">--</strong><span>pessoas na região atendida</span></div>
+        <div><strong class="mono">8</strong><span>marcas próprias no ar e em criação</span></div>
+      </div>
+      <div class="lc-feed">
+        <p><i class="tg ok">Pago</i>Fatura confirmada sozinha pelo robô de cobrança</p>
+        <p><i class="tg ia">IA</i>Cliente atendido às 22h, passado pronto no WhatsApp</p>
+        <p><i class="tg nv">Post</i>Arte e legenda publicadas no horário certo</p>
+      </div>
+      <a class="lc-link" href="#aovivo">Ver a central ao vivo →</a>
+    </div>
+  </div>
+</header>
+
+<section class="stats">
+  <div class="wrap">
+    <div><strong>2019</strong><span>no mercado, com a Agência Coro</span></div>
+    <div><strong>14</strong><span>marcas da região já atendidas</span></div>
+    <div><strong>8</strong><span>marcas próprias de tecnologia</span></div>
+    <div><strong>24 h</strong><span>robôs e IA trabalhando por você</span></div>
+  </div>
+</section>
+
+<section class="band" id="imagine">
+  <div class="wrap">
+    <div class="head"><h2>Imagine a sua empresa a partir de amanhã.</h2><p>O que muda quando a tecnologia trabalha por você, e não você por ela.</p></div>
+    <div class="ba">
+      <div class="ba-row"><p class="antes">O cliente pergunta o preço às 22h e fica sem resposta.</p><p class="depois">O assistente com IA responde na hora e te entrega o cliente pronto no WhatsApp.</p></div>
+      <div class="ba-row"><p class="antes">Cobrança no caderno e cliente que esquece de pagar.</p><p class="depois">Pix e boleto saem sozinhos, o robô lembra antes do vencimento e dá baixa quando pagam.</p></div>
+      <div class="ba-row"><p class="antes">Você posta quando sobra tempo, e quase nunca sobra.</p><p class="depois">O robô posta arte e legenda no horário certo, toda semana.</p></div>
+      <div class="ba-row"><p class="antes">Clientes e contratos espalhados em caderno e planilha.</p><p class="depois">Tudo num painel: quem retornar, o que vender, quanto entrou.</p></div>
+    </div>
+    <div class="cta center"><a class="btn go big" href="#contato">Quero isso na minha empresa</a></div>
+  </div>
+</section>
+
+<section class="band grid-bg" id="solucoes">
+  <div class="wrap">
+    <div class="head"><h2>Escolha por onde começar.</h2><p>Cada solução é feita para o seu negócio, e você aprova uma amostra funcionando antes de fechar: sem risco.</p></div>
+    <div class="sols" id="sols"></div>
+  </div>
+</section>
+
+<section class="band ai" id="ia">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Inteligência artificial</p>
+      <h2>A IA trabalha junto com a sua equipe.</h2>
+      <p class="lead">Ligamos a inteligência artificial aos canais que você já usa. Ela responde, lembra, cobra e resume. Uma pessoa acompanha tudo, e a IA só fala o que você aprovou.</p>
+      <div class="agents">
+        <div class="ag"><i>01</i><div><b>Secretária no WhatsApp</b><span>Anota compromissos por texto ou áudio, lembra na hora certa e manda o resumo do dia.</span></div></div>
+        <div class="ag"><i>02</i><div><b>Robô de cobrança</b><span>Gera Pix e boleto, avisa antes do vencimento e confirma o pagamento sozinho.</span></div></div>
+        <div class="ag"><i>03</i><div><b>Atendente do site e das redes</b><span>Tira dúvidas a qualquer hora e separa quem quer comprar.</span></div></div>
+        <div class="ag"><i>04</i><div><b>Analista de dados</b><span>Lê números e redes e entrega o que mudou em linguagem simples.</span></div></div>
       </div>
     </div>
+    <div class="net" aria-label="A IA da Agência conectada a WhatsApp, Instagram, Facebook, Pix e boleto, Google, notas fiscais, planilhas, sites e aplicativos"><svg id="net"></svg></div>
+  </div>
+</section>
 
+<section class="band" id="aovivo">
+  <div class="wrap">
+    <div class="head"><h2>Veja a nossa tecnologia funcionando agora.</h2><p>Dados reais, atualizados sozinhos: as cidades que atendemos com clima e população, e logo abaixo os satélites passando sobre você. É esse tipo de painel que entregamos para empresas e órgãos públicos.</p></div>
     <div class="cc" id="central">
       <div id="mapa" role="img" aria-label="Mapa da região de Coromandel com as cidades atendidas ligadas à sede"></div>
       <aside class="side">
@@ -205,11 +363,11 @@ footer a{color:#cfe0ee}
       </aside>
     </div>
   </div>
-</header>
+</section>
 
 <section class="band sat" id="satelites">
   <div class="wrap">
-    <div class="head"><h2>Satélites sobre você agora</h2><p>Calculamos em tempo real, a partir das órbitas públicas (CelesTrak/NORAD), quais satélites estão passando no céu de onde você está: Starlink, Estação Espacial, GPS e meteorologia.</p></div>
+    <div class="head"><h2>Satélites sobre você agora</h2><p>Calculamos em tempo real, pelas órbitas públicas (CelesTrak/NORAD), quais satélites estão no céu de onde você está: Starlink, Estação Espacial, GPS e meteorologia.</p></div>
     <div class="satbox">
       <div class="sky"><svg id="sky" viewBox="0 0 400 400" role="img" aria-label="Céu visto de baixo: centro é o ponto acima da cabeça, borda é o horizonte"></svg></div>
       <div class="satside">
@@ -227,90 +385,117 @@ footer a{color:#cfe0ee}
   </div>
 </section>
 
-<section class="band" id="atuacao">
-  <div class="wrap">
-    <div class="head"><h2>Nosso ramo de atuação</h2><p>Três frentes que trabalham juntas: a tecnologia que faz o negócio funcionar, a gestão que dá resultado e a IA que faz tudo andar sozinho.</p></div>
-    <div class="areas">
-      <article class="area">
-        <svg viewBox="0 0 52 52" aria-hidden="true"><rect x="3" y="8" width="46" height="31" rx="6" fill="#10233A" stroke="#2DD4BF" stroke-width="2"/><path d="M20 18l-6 6 6 6M32 18l6 6-6 6M28 15l-4 18" stroke="#2DD4BF" stroke-width="2.6" fill="none" stroke-linecap="round"/><rect x="18" y="42" width="16" height="4" rx="2" fill="#2DD4BF"/></svg>
-        <h3>Tecnologia</h3><p>Do site ao aplicativo, construímos e mantemos os sistemas da sua empresa.</p>
-        <div class="chips"><span>Sites e lojas</span><span>Aplicativos</span><span>Sistemas sob medida</span><span>Hospedagem e suporte</span><span>Consultoria em TI</span></div>
-      </article>
-      <article class="area">
-        <svg viewBox="0 0 52 52" aria-hidden="true"><rect x="6" y="28" width="9" height="20" rx="2" fill="#10233A" stroke="#2DD4BF" stroke-width="2"/><rect x="21" y="19" width="9" height="29" rx="2" fill="#10233A" stroke="#2DD4BF" stroke-width="2"/><rect x="36" y="9" width="9" height="39" rx="2" fill="#2DD4BF"/><path d="M5 22l14-9 12 5 16-12" stroke="#F5B83D" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>
-        <h3>Gestão</h3><p>Organizamos o dinheiro, os clientes e a divulgação para o negócio dar resultado.</p>
-        <div class="chips"><span>Cobrança Pix, boleto e cartão</span><span>Correspondente bancário</span><span>Publicidade e redes</span><span>Carro de som</span><span>Apoio administrativo</span></div>
-      </article>
-      <article class="area">
-        <svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="20" fill="#10233A" stroke="#2DD4BF" stroke-width="2"/><g fill="#2DD4BF"><circle cx="26" cy="14" r="3.4"/><circle cx="15" cy="32" r="3.4"/><circle cx="37" cy="32" r="3.4"/><circle cx="26" cy="27" r="4.4"/></g><path d="M26 14v13M15 32l11-5 11 5" stroke="#2DD4BF" stroke-width="2"/></svg>
-        <h3>Inteligência artificial</h3><p>Robôs e agentes que atendem, cobram, escrevem e analisam dados por você, 24 horas.</p>
-        <div class="chips"><span>Atendimento no WhatsApp</span><span>Agentes de IA</span><span>Criação de conteúdo</span><span>Análise de dados</span><span>Automação</span></div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="band ai" id="ia">
-  <div class="wrap">
-    <div>
-      <h2>IA trabalhando junto com a sua equipe</h2>
-      <p class="lead">Ligamos a inteligência artificial aos canais que você já usa. Ela responde, lembra, cobra e resume, e uma pessoa da equipe acompanha tudo.</p>
-      <div class="agents">
-        <div class="ag"><i>01</i><div><b>Secretária no WhatsApp</b><span>Anota compromissos por texto ou áudio, lembra na hora certa e manda o resumo do dia.</span></div></div>
-        <div class="ag"><i>02</i><div><b>Robô de cobrança</b><span>Gera Pix e boleto, avisa antes do vencimento e confirma o pagamento sozinho.</span></div></div>
-        <div class="ag"><i>03</i><div><b>Criador de conteúdo</b><span>Roteiros, vídeos curtos e calendário de posts para as redes sociais.</span></div></div>
-        <div class="ag"><i>04</i><div><b>Analista de dados</b><span>Lê números, sessões e redes e entrega o que mudou em linguagem simples.</span></div></div>
-      </div>
-    </div>
-    <div class="net" aria-label="Integrações: a IA da Agência conectada a WhatsApp, Instagram, Pix, Google, notas fiscais, planilhas, sites e aplicativos"><svg id="net"></svg></div>
-  </div>
-</section>
-
 <section class="band" id="marcas">
   <div class="wrap">
-    <div class="head"><h2>Nossas marcas</h2><p>Cada marca resolve um problema. Todas usam a mesma estrutura de tecnologia, IA e gestão da empresa.</p></div>
+    <div class="head"><h2>Nossas marcas</h2><p>Produtos que nós mesmos criamos e mantemos. A mesma tecnologia que roda nelas vai para o seu negócio.</p></div>
     <div class="brands" id="brands"></div>
   </div>
 </section>
 
-<section class="band grid-bg" id="ferramentas" style="padding-top:0">
+<section class="band clients" id="clientes">
   <div class="wrap">
-    <div class="head"><h2>Ferramentas que criamos e usamos</h2><p>Os mesmos sistemas que rodam as nossas marcas ficam à disposição dos clientes.</p></div>
-    <div class="tl" id="tools"></div>
+    <div class="head"><h2>Marcas que já confiaram no nosso trabalho</h2><p>Do poder público ao varejo, do rádio ao agro: quem move Coromandel já trabalhou com a gente, pela Agência Coro, a nossa marca de comunicação.</p></div>
+    <div class="cl" id="cl"></div>
   </div>
 </section>
 
-<section class="band" id="empresa" style="padding-top:0">
+<section class="band daqui" id="empresa">
   <div class="wrap about">
     <div>
-      <h2>Uma empresa, todas as conexões</h2>
-      <p>A Agência Gestão e Tecnologia nasceu em Coromandel, Minas Gerais, para reunir as marcas de tecnologia que criamos. O cliente tem um único responsável, um único contrato e um atendimento que conhece todas as soluções.</p>
-      <p>Cobranças e pagamentos são feitos em parceria com instituições autorizadas pelo Banco Central. Nós cuidamos da tecnologia e do atendimento; o dinheiro fica sempre em conta regulada.</p>
+      <p class="eyebrow">Somos daqui</p>
+      <h2>Feito em Coromandel, para quem faz Coromandel.</h2>
+      <p>Não somos empresa de capital que some depois da entrega. Conhecemos o seu cliente, a sua rua e a sua concorrência. Precisou, é só chamar no WhatsApp ou marcar um café.</p>
+      <div class="pts">
+        <div><b>Olho no olho.</b><span>Reunião aqui na cidade, sem depender de videochamada.</span></div>
+        <div><b>Suporte com quem fez.</b><span>Você fala direto com quem montou o seu projeto.</span></div>
+        <div><b>Um contrato, todas as soluções.</b><span>Site, IA, cobrança e redes com a mesma empresa, com nota fiscal.</span></div>
+      </div>
+      <div class="cta"><a class="btn go" href="#contato">Quero falar com alguém daqui</a></div>
     </div>
     <dl class="list">
       <div><dt>Razão social</dt><dd>Agência Gestão e Tecnologia Ltda</dd></div>
       <div><dt>CNPJ</dt><dd id="cnpj"></dd></div>
       <div><dt>Porte</dt><dd>Microempresa</dd></div>
-      <div><dt>Atividade principal</dt><dd>Intermediação e agenciamento de serviços e negócios</dd></div>
       <div><dt>Endereço</dt><dd>Rua Ilma Rita Rodrigues, 1526, Jardim Vitória II, Coromandel/MG, 38553-112</dd></div>
       <div><dt>Atendimento</dt><dd>Segunda a sexta, das 8h às 18h</dd></div>
     </dl>
   </div>
 </section>
 
+<section class="band" id="historia">
+  <div class="wrap">
+    <div class="head"><h2>Da câmera ao código.</h2><p>A nossa história começou filmando a cidade e hoje é tecnologia com IA.</p></div>
+    <ol class="tline">
+      <li><b>2018</b><p>Transmissões ao vivo das sessões da Câmara Municipal de Coromandel pela internet.</p></li>
+      <li><b>2019</b><p>Nasce a Agência Coro, com a produção de vídeo como carro-chefe.</p></li>
+      <li><b>até 2024</b><p>Produção de vídeo para a Prefeitura de Coromandel, contando a cidade em vídeo.</p></li>
+      <li><b>2026</b><p>Nasce a Agência Gestão e Tecnologia, que reúne as nossas marcas: sites, sistemas, robôs, aplicativos e atendimento com IA.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band grid-bg" id="como">
+  <div class="wrap">
+    <div class="head"><h2>Do primeiro "oi" ao projeto no ar.</h2><p>Sem enrolação e sem pagar no escuro: você vê funcionando antes de decidir.</p></div>
+    <div class="steps">
+      <div><i>1</i><h3>Conversa</h3><p>Você conta o que está tomando o seu tempo ou fazendo perder venda. Pelo WhatsApp ou num café aqui na cidade.</p></div>
+      <div><i>2</i><h3>Amostra funcionando</h3><p>A gente monta uma amostra de verdade, com a cara da sua empresa, para você abrir no celular.</p></div>
+      <div><i>3</i><h3>Ajustes e aprovação</h3><p>Você pede as mudanças, aprova o valor e só então fecha. Tudo em contrato, com nota fiscal.</p></div>
+      <div><i>4</i><h3>No ar, com suporte</h3><p>Publicamos, ensinamos a usar o painel e seguimos junto. Travou? Fala direto com quem fez.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="planos">
+  <div class="wrap">
+    <div class="head"><h2>Como contratar</h2><p>Três jeitos de começar. O valor sai de uma conversa sem compromisso, do tamanho do seu negócio, e você só fecha depois de ver a amostra funcionando.</p></div>
+    <div class="plans">
+      <article class="plan"><h3>Começar</h3><p>Para quem ainda não está na internet.</p><ul><li>Site com painel</li><li>Botão de WhatsApp e Google</li><li>Treinamento para usar</li></ul><a class="btn ghost" href="#contato" data-plano="Começar">Quero este</a></article>
+      <article class="plan top"><span class="badge">Mais escolhido</span><h3>Crescer</h3><p>Para vender mais sem contratar mais gente.</p><ul><li>Tudo do Começar</li><li>Atendimento com IA</li><li>Cobrança automática por Pix e boleto</li><li>Robô de postagem nas redes</li><li>Plataforma de gestão de clientes</li></ul><a class="btn go" href="#contato" data-plano="Crescer">Quero este</a></article>
+      <article class="plan"><h3>Sob medida</h3><p>Para empresas e órgãos públicos.</p><ul><li>Sistema de gestão próprio</li><li>Aplicativo na Google Play</li><li>Rádio, portal ou painel de dados com mapas</li></ul><a class="btn ghost" href="#contato" data-plano="Sob medida">Conversar</a></article>
+    </div>
+    <div class="limit"><b>Agenda limitada.</b> Pegamos poucos projetos por vez, para cada um sair bem feito. <a href="#contato">Garanta o seu lugar na fila →</a></div>
+  </div>
+</section>
+
+<section class="band" id="faq" style="padding-top:0">
+  <div class="wrap faqw">
+    <h2>Perguntas que todo mundo faz</h2>
+    <div class="faq">
+      <details><summary>Preciso entender de tecnologia?</summary><p>Não. Você usa um painel simples, pelo celular, e a gente ensina. Se travar, chama no WhatsApp.</p></details>
+      <details><summary>Quanto tempo leva?</summary><p>Um site com painel fica pronto em poucos dias. Sistemas e aplicativos, conforme o tamanho. Você vê uma amostra funcionando antes.</p></details>
+      <details><summary>O atendimento com IA fala errado com o cliente?</summary><p>Ele responde só o que você aprovou e passa para você o que não souber. Nada de prometer o que a sua empresa não faz.</p></details>
+      <details><summary>E se eu não gostar?</summary><p>Você vê a amostra funcionando antes de fechar. Não gostou, não fecha.</p></details>
+      <details><summary>O site fica no meu nome?</summary><p>Sim. O domínio (o endereço .com.br) é registrado no nome da sua empresa, e você recebe os acessos.</p></details>
+      <details><summary>Como funciona o pagamento?</summary><p>Combinamos na proposta: normalmente uma entrada e o restante na entrega, por Pix, boleto ou cartão, com contrato e nota fiscal. A assessoria mensal é opcional.</p></details>
+      <details><summary>Vocês atendem fora de Coromandel?</summary><p>Sim. O trabalho é todo pela internet; aqui na região a gente também vai até você.</p></details>
+    </div>
+  </div>
+</section>
+
 <section class="band contact" id="contato">
   <div class="wrap">
     <div>
-      <h2>Vamos conectar o seu negócio</h2>
-      <p>Conte o que você precisa. Respondemos no mesmo dia útil com uma proposta.</p>
-      <div class="cta"><a class="btn" href="https://wa.me/5534997211050?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Ag%C3%AAncia%20Gest%C3%A3o%20e%20Tecnologia">Começar no WhatsApp</a></div>
+      <h2>A sua amostra começa com uma mensagem.</h2>
+      <p>Conte o que você precisa. A gente responde com a ideia e o caminho para fazer, sem compromisso.</p>
+      <p class="small">Poucos projetos por vez: quem chama primeiro, começa primeiro.</p>
+      <div class="ways">
+        <a class="way" href="https://wa.me/5534997211050"><b>WhatsApp</b><span>(34) 99721-1050</span></a>
+        <a class="way" href="mailto:agenciacoro2027@gmail.com"><b>E-mail</b><span>agenciacoro2027@gmail.com</span></a>
+      </div>
     </div>
-    <div class="ways">
-      <a class="way" href="https://wa.me/5534997211050"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#0B1A2B"/><path d="M11 10c1-1 2 0 2.6 1.4.4 1-.6 1.6-.4 2.2.8 1.8 2.2 3.2 4 4 .6.2 1.2-.8 2.2-.4C21 17.8 22 19 21 20c-1.6 1.6-4.4 1-7-1.6S9.4 11.6 11 10Z" fill="#2DD4BF"/></svg><div><b>WhatsApp</b><span>(34) 99721-1050</span></div></a>
-      <a class="way" href="mailto:agenciacoro2027@gmail.com"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="7" width="26" height="18" rx="3" fill="#0B1A2B"/><path d="M4 9l12 9 12-9" fill="none" stroke="#2DD4BF" stroke-width="2.2"/></svg><div><b>E-mail</b><span>agenciacoro2027@gmail.com</span></div></a>
-      <div class="way"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c-5 0-9 4-9 9 0 7 9 17 9 17s9-10 9-17c0-5-4-9-9-9Z" fill="#0B1A2B"/><circle cx="16" cy="12" r="3.4" fill="#2DD4BF"/></svg><div><b>Endereço</b><span>Jardim Vitória II, Coromandel/MG</span></div></div>
-    </div>
+    <form class="form" id="form">
+      <label>Seu nome<input id="f-nome" required autocomplete="name"></label>
+      <label>Empresa ou negócio<input id="f-emp" autocomplete="organization"></label>
+      <label>O que você precisa?<select id="f-oq"><option>Site com painel</option><option>Atendimento com IA</option><option>Cobrança automática</option><option>Sistema de gestão</option><option>Robô de automação</option><option>Redes sociais e Google</option><option>Aplicativo</option><option>Rádio, portal ou painel de dados</option><option>Ainda não sei</option></select></label>
+      <label>Conte um pouco<textarea id="f-txt" rows="3"></textarea></label>
+      <button class="btn big" type="submit">Quero minha amostra pelo WhatsApp</button>
+    </form>
   </div>
+</section>
+
+<section class="techs">
+  <div class="wrap"><span>Tecnologias com que trabalhamos</span><p>Claude · ChatGPT · GitHub · Supabase · Cloudflare · WhatsApp · Instagram · Facebook · Google · Asaas · registro.br · OpenStreetMap · Python · JavaScript</p></div>
 </section>
 
 <footer>
@@ -320,6 +505,8 @@ footer a{color:#cfe0ee}
     <div>© <span id="ano"></span> Agência Gestão e Tecnologia Ltda</div>
   </div>
 </footer>
+
+<a class="wa-float" href="https://wa.me/5534997211050?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Ag%C3%AAncia%20Gest%C3%A3o%20e%20Tecnologia" aria-label="Falar no WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.8.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.3Z"/></svg></a>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/dist/satellite.min.js"></script>
@@ -407,22 +594,6 @@ footer a{color:#cfe0ee}
       draw();
     } catch (e) { $("#atual").textContent = "clima indisponível agora"; }
   };
-  // População (IBGE: busca o código de cada cidade e a estimativa mais recente)
-  const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
-  const population = async () => {
-    try {
-      const r = await fetch("https://servicodados.ibge.gov.br/api/v1/localidades/estados/31/municipios"); if (!r.ok) throw 0;
-      const all = await r.json();
-      cities.forEach(c => { const m = all.find(x => norm(x.nome) === norm(c.n)); if (m) c.id = m.id; });
-      await Promise.all(cities.filter(c=>c.id).map(async c => {
-        try {
-          const p = await fetch("https://servicodados.ibge.gov.br/api/v3/agregados/6579/periodos/-1/variaveis/9324?localidades=N6[" + c.id + "]"); if (!p.ok) return;
-          const j = await p.json(); const v = Object.values(j[0].resultados[0].series[0].serie)[0]; if (v) c.pop = +v;
-        } catch (e) {}
-      }));
-      draw();
-    } catch (e) { cities.forEach(c => { if (c.pop == null) c.pop = undefined; }); }
-  };
   weather(); setInterval(weather, 10*60*1000);
 
   const brands = [
@@ -442,16 +613,6 @@ footer a{color:#cfe0ee}
       <p>${esc(b.d)}</p>
       ${b.u?`<a class="more" href="${esc(b.u)}">Visitar o site →</a>`:`<a class="more" href="#contato">Quero saber mais →</a>`}
     </article>`).join("");
-
-  const tools = [
-    {h:"Plataforma de gestão", d:"Clientes, atendimentos, pedidos, faturas, contratos e agenda em um só painel.", b:"Usada pela nossa equipe"},
-    {h:"Cobrança automática", d:"Pix, boleto e cartão com aviso ao cliente e baixa do pagamento sem trabalho manual.", b:"Tecnologia Pingou"},
-    {h:"Robô secretária", d:"Agenda e lembretes pelo WhatsApp, por texto ou áudio, com resumo diário.", b:"IA 24 horas"},
-    {h:"Gestão de aluguéis", d:"Imóveis, inquilinos, vencimentos, vistorias e repasses para imobiliárias.", b:"Para imobiliárias"},
-    {h:"Portal com painel de redação", d:"Site de notícias com publicação rápida, banco de imagens e anunciantes.", b:"Tecnologia Sariema"},
-    {h:"Contratos e notas", d:"Propostas, contratos e recibos gerados a partir do pedido, prontos para assinar.", b:"Dentro da plataforma"}
-  ];
-  $("#tools").innerHTML = tools.map((t,i) => `<div class="tool"><span class="n">/${String(i+1).padStart(2,"0")}</span><h3>${esc(t.h)}</h3><p>${esc(t.d)}</p><b>${esc(t.b)}</b></div>`).join("");
 
   // Rede de integrações
   const nodes = ["WhatsApp","Instagram","Facebook","Pix e boleto","Google","Notas fiscais","Planilhas","Sites e apps"];
@@ -473,6 +634,32 @@ footer a{color:#cfe0ee}
     svg.innerHTML = s;
   };
   const netObserver = new ResizeObserver(drawNet); netObserver.observe(svg); drawNet();
+
+
+  // Soluções
+  const sols = [
+    {h:"Site que vende, com painel", tag:"01 · mais pedido", d:"Site rápido e bonito no celular, com painel simples para você trocar fotos, preços e textos.", li:["Produtos, imóveis ou matérias pelo celular","WhatsApp, mapa e formulário em todas as páginas","Pronto para aparecer no Google"]},
+    {h:"Atendimento com IA", tag:"02", d:"Um assistente no site, no WhatsApp e nas redes que responde na hora e passa o cliente pronto para você.", li:["Responde a qualquer hora","Separa quem quer comprar"]},
+    {h:"Cobrança automática", tag:"03 · tecnologia Pingou", d:"Pix, boleto e cartão que saem sozinhos, com lembrete ao cliente e baixa quando pagam.", li:["Lembrete antes do vencimento","Baixa automática do pagamento"]},
+    {h:"Sistema de gestão", tag:"04", d:"A planilha bagunçada vira sistema: clientes, contratos, faturas, estoque, agenda e funil de vendas.", li:["Painel de clientes e contratos","Lembrete de quem retornar"]},
+    {h:"Robôs de automação", tag:"05", d:"Tarefas repetitivas rodando sozinhas: postar nas redes, juntar notícias, avisar prazos, organizar documentos.", li:["Postagem automática com arte e legenda","Rotinas de escritório"]},
+    {h:"Aplicativo no celular", tag:"06", d:"Aplicativo de verdade, com ícone na tela do cliente. Fomos nós que criamos o Vazei, de corridas e entregas.", li:["Android pela Google Play","iPhone pelo navegador"]},
+    {h:"Portais, rádio e painéis de dados", tag:"07", d:"Portal de notícias com robô de publicação, rádio online com locução por IA e painéis com mapas e números ao vivo, como a central desta página.", li:["Mapas e gráficos para prestar contas","Dados atualizados sozinhos"]}
+  ];
+  $("#sols").innerHTML = sols.map((s,i) => `<article class="sol${i===0?" first":""}"><span class="stag">${esc(s.tag)}</span><h3>${esc(s.h)}</h3><p>${esc(s.d)}</p><ul>${s.li.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><a class="more" href="#contato" data-oq="${esc(s.h)}">Quero esta →</a></article>`).join("");
+
+  // Clientes (atendidos pela Agência Coro, marca do grupo)
+  const cl = [["Prefeitura de Coromandel","Poder público"],["ACIC / CDL","Associação comercial"],["ExpoCoró","Evento"],["Faculdade Cidade de Coromandel","Educação"],["INEC","Educação"],["Super 95 FM","Rádio"],["Rádio Gerais FM 97,9","Rádio"],["Casa Rural","Agronegócio"],["Felizardo Modas e Móveis","Varejo"],["CT Bronx","Fitness"],["Protec","Indústria e serviços"],["Nova Kasa Imobiliária","Imobiliário"],["Leal Gestão","Gestão de aluguéis"],["App Vazei","Criação nossa"]];
+  $("#cl").innerHTML = cl.map(([n,s]) => `<div><b>${esc(n)}</b><span>${esc(s)}</span></div>`).join("");
+
+  // Formulário vira mensagem no WhatsApp
+  const pick = v => { const o = [...$("#f-oq").options].find(x => x.text === v || v.startsWith(x.text.split(" ")[0])); if (o) $("#f-oq").value = o.value; };
+  document.addEventListener("click", e => { const a = e.target.closest("[data-oq],[data-plano]"); if (!a) return; if (a.dataset.oq) pick(a.dataset.oq); if (a.dataset.plano) $("#f-txt").value = "Tenho interesse no plano " + a.dataset.plano + "."; });
+  $("#form").addEventListener("submit", e => {
+    e.preventDefault();
+    const m = "Olá! Vim pelo site da Agência Gestão e Tecnologia.\nNome: " + $("#f-nome").value.trim() + ($("#f-emp").value.trim() ? "\nEmpresa: " + $("#f-emp").value.trim() : "") + "\nPreciso de: " + $("#f-oq").value + ($("#f-txt").value.trim() ? "\n" + $("#f-txt").value.trim() : "");
+    window.open("https://wa.me/5534997211050?text=" + encodeURIComponent(m), "_blank", "noopener");
+  });
 
   // Satélites acima do observador (órbitas CelesTrak + satellite.js)
   const GROUPS = [
@@ -522,7 +709,7 @@ footer a{color:#cfe0ee}
     }
     up.sort((a,b)=>b.el-a.el);
     const cnt = k => up.filter(u=>u.g.k===k).length;
-    $("#s-all").textContent = fmt(up.length); $("#s-star").textContent = fmt(cnt("star")); $("#s-gps").textContent = fmt(cnt("gps"));
+    $("#s-all").textContent = fmt(up.length); if ($("#k-sat")) $("#k-sat").textContent = fmt(up.length); $("#s-star").textContent = fmt(cnt("star")); $("#s-gps").textContent = fmt(cnt("gps"));
     const C = 200, R = 180, pos = u => { const r = R*(90-u.el)/90, a = (u.az-90)*Math.PI/180; return [C + r*Math.cos(a), C + r*Math.sin(a)]; };
     let s = `<circle cx="${C}" cy="${C}" r="${R}" fill="#0a1624" stroke="#1F3A57"/>`;
     [60,30].forEach(e => s += `<circle cx="${C}" cy="${C}" r="${R*(90-e)/90}" fill="none" stroke="#1F3A57" stroke-dasharray="3 5"/><text x="${C+4}" y="${C-R*(90-e)/90+14}">${e}°</text>`);

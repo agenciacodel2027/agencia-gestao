@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Plataforma · Agência Gestão e Tecnologia</title>
+<link rel="icon" href="marca/favicon.png" type="image/png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0B1A2B">
+<link rel="apple-touch-icon" href="marca/icone-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Poppins:ital,wght@0,800;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="painel.css?v=31">
+<script src="config.js?v=15"></script>
+<script src="trabalhos-publicados.js"></script>
+</head>
+<body>
+
+<!-- Trava -->
+<div id="trava">
+  <div class="trava-caixa">
+    <img class="logo-agt" src="marca/logo-cor.png" alt="Agência Gestão e Tecnologia">
+    <h1 id="trava-titulo">Plataforma da equipe</h1>
+    <p id="trava-texto">Digite a senha deste aparelho.</p>
+    <form id="trava-form">
+      <input type="password" id="trava-senha" placeholder="Senha" autocomplete="current-password" required>
+      <input type="password" id="trava-senha2" placeholder="Repita a senha" hidden>
+      <button class="btn">Entrar</button>
+    </form>
+    <small id="trava-aviso"></small>
+  </div>
+</div>
+
+<div id="app" hidden>
+  <aside>
+    <a class="logo-agt" href="index.html" target="_blank" title="Ver o site"><img src="marca/logo-branco.png" alt="Agência Gestão e Tecnologia"></a>
+    <nav id="menu">
+      <small class="grupo">Dia a dia</small>
+      <button data-aba="resumo" class="ativo">Resumo</button>
+      <button data-aba="agenda">Agenda</button>
+      <button data-aba="central">Central ao vivo</button>
+      <small class="grupo">Vendas</small>
+      <button data-aba="funil">Atendimentos</button>
+      <button data-aba="clientes">Clientes</button>
+      <button data-aba="pedidos">Pedidos</button>
+      <small class="grupo">Dinheiro</small>
+      <button data-aba="faturas">Faturas e notas</button>
+      <small class="grupo">Empresa</small>
+      <button data-aba="projetos">Projetos</button>
+      <button data-aba="trabalhos">Trabalhos</button>
+      <button data-aba="ajustes">Ajustes</button>
+    </nav>
+    <div class="sync" id="sync">Só neste aparelho</div>
+    <a class="ver-site" href="index.html" target="_blank">Ver o site →</a>
+  </aside>
+
+  <main>
+    <div id="relogio" aria-live="off"><span id="rl-dia"></span><b id="rl-hora"></b></div>
+    <!-- RESUMO -->
+    <section data-tela="resumo">
+      <header class="th"><h1>Bom dia</h1><button class="btn" data-novo="atendimento">+ Novo atendimento</button></header>
+      <div class="kpis" id="kpis"></div>
+      <div class="bloco"><h2>Dinheiro <button class="link" data-ir="faturas">ver faturas →</button></h2><div class="kpis kpis-fin" id="resumo-fin"></div></div>
+      <div class="duas">
+        <div class="bloco"><h2>Retornar hoje</h2><div id="retornar"></div></div>
+        <div class="bloco"><h2>Últimos atendimentos</h2><div id="ultimos"></div></div>
+      </div>
+    </section>
+
+    <!-- CENTRAL AO VIVO (mapa, clima, população e satélites, a mesma do site) -->
+    <section data-tela="central" hidden>
+      <header class="th"><h1>Central ao vivo</h1><div class="th-acoes"><a class="btn claro" href="index.html#central" target="_blank">Abrir em tela cheia</a></div></header>
+      <p class="sub">Cidades atendidas com clima e população em tempo real, e os satélites que estão passando no céu agora.</p>
+      <iframe class="central-frame" title="Central ao vivo" loading="lazy" data-src="index.html?embed=1"></iframe>
+    </section>
+
+    <!-- AGENDA (a mesma do robô secretária do WhatsApp) -->
+    <section data-tela="agenda" hidden>
+      <header class="th"><h1>Agenda</h1><div class="th-acoes"><button class="btn claro" id="ag-recarregar">Atualizar</button></div></header>
+      <p class="sub">É a mesma agenda do robô secretária do WhatsApp: o que você anota lá aparece aqui, e o que anota aqui ela lembra lá.</p>
+      <div class="bloco">
+        <div class="ag-nova"><input id="ag-texto" placeholder="Ex.: reunião com a Dayana amanhã às 13:30"><input id="ag-quando" type="datetime-local"><select id="ag-tipo"><option value="trabalho">Trabalho</option><option value="pessoal">Pessoal</option></select><button class="btn" id="ag-add">Anotar</button></div>
+        <div class="ag-filtros"><button class="ativo" data-f="todos">Tudo</button><button data-f="trabalho">Trabalho</button><button data-f="pessoal">Pessoal</button><button data-f="feitos">Feitos</button></div>
+        <div id="ag-lista"><p class="vazio">Ligue a nuvem em Ajustes para ver a agenda.</p></div>
+      </div>
+      <div class="duas">
+        <div class="bloco"><h2>Dívidas</h2><div id="ag-dividas"></div></div>
+        <div class="bloco"><h2>Despesas fixas do mês</h2><div id="ag-fixas"></div></div>
+      </div>
+    </section>
+
+    <!-- PROJETOS -->
+    <section data-tela="projetos" hidden>
+      <header class="th"><h1>Portais e sistemas</h1><div class="th-acoes"><button class="btn claro" id="pj-checar">Ver quem está no ar</button></div></header>
+      <p class="sub">Todos os sites, portais e sistemas que a agência mantém, com o atalho para o painel de cada um.</p>
+      <div class="pj-grade" id="pj-lista"><p class="vazio">Ligue a nuvem em Ajustes para ver os projetos.</p></div>
+    </section>
+
+    <!-- FUNIL -->
+    <section data-tela="funil" hidden>
+      <header class="th"><h1>Atendimentos</h1><div class="th-acoes"><input type="search" id="busca-funil" placeholder="Buscar"><button class="btn" data-novo="atendimento">+ Novo atendimento</button></div></header>
+      <div class="funil" id="funil"></div>
+    </section>
+
+    <!-- CLIENTES -->
+    <section data-tela="clientes" hidden>
+      <header class="th"><h1>Clientes</h1><div class="th-acoes"><input type="search" id="busca-cli" placeholder="Buscar cliente"><button class="btn" data-novo="cliente">+ Novo cliente</button></div></header>
+      <div class="tabela-wrap"><table><thead><tr><th>Cliente</th><th>Contato</th><th>Cidade</th><th>Atendimentos</th><th>Fechado</th></tr></thead><tbody id="tab-cli"></tbody></table></div>
+    </section>
+
+    <!-- PEDIDOS -->
+    <section data-tela="pedidos" hidden>
+      <header class="th"><h1>Pedidos</h1><div class="th-acoes"><input type="search" id="busca-ped" placeholder="Buscar pedido ou cliente"><button class="btn" data-fin="pedido">+ Novo pedido</button></div></header>
+      <p class="sub">Monte o pedido com os serviços e a forma de pagamento. Depois toque em "Gerar as faturas": cada parcela vira uma fatura com vencimento.</p>
+      <div class="tabela-wrap"><table><thead><tr><th>Pedido</th><th>Cliente e serviços</th><th>Total</th><th>Situação</th><th>Faturas</th></tr></thead><tbody id="tab-ped"></tbody></table></div>
+      <div class="duas">
+        <div class="bloco"><h2>Serviços que a agência vende <button class="link" data-fin="servico">+ serviço</button></h2><div class="tabela-wrap"><table><thead><tr><th>Serviço</th><th>Valor</th><th>Cobrança</th><th>Cód. NFS-e</th></tr></thead><tbody id="tab-serv"></tbody></table></div></div>
+        <div class="bloco"><h2>Dados da agência nos documentos</h2>
+          <div class="campos">
+            <label>Razão social<input data-emp="razao"></label>
+            <label>Nome nos documentos<input data-emp="fantasia"></label>
+            <label>CNPJ<input data-emp="cnpj"></label>
+            <label>Endereço<input data-emp="endereco"></label>
+            <label>WhatsApp<input data-emp="whats"></label>
+            <label>Site<input data-emp="site"></label>
+            <label>Quem assina pela agência<input data-emp="representante"></label>
+            <label>CPF de quem assina (só no contrato)<input data-emp="cpfRep"></label>
+            <label>Chave PIX<input data-emp="pix" placeholder="Sai na fatura e na cobrança"></label>
+            <label>Banco (depósito/TED)<input data-emp="banco" placeholder="461 · Asaas"></label>
+            <label>Agência<input data-emp="agencia" placeholder="0001"></label>
+            <label>Conta (com dígito)<input data-emp="conta" placeholder="Veja no Asaas › Minha conta"></label>
+            <label>Foro do contrato<input data-emp="foro" placeholder="Coromandel - MG"></label>
+            <label>Município da nota<input data-emp="municipio"></label>
+            <label>Dia de emitir as notas fiscais (todo mês)<input data-emp="diaNf" inputmode="numeric" placeholder="5"></label>
+            <label>Endereço do emissor de notas da Prefeitura<input data-emp="emissor" placeholder="https://..."></label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FATURAS -->
+    <section data-tela="faturas" hidden>
+      <header class="th"><h1>Faturas e notas</h1><div class="th-acoes"><input type="search" id="busca-fat" placeholder="Buscar"><button class="btn claro" data-ir="pedidos">Pedidos</button></div></header>
+      <div class="kpis kpis-fin" id="fin-kpis"></div>
+      <div class="fat-filtros ag-filtros"><button class="ativo" data-f="pendentes">A receber</button><button data-f="vencidas">Vencidas</button><button data-f="pagas">Pagas</button><button data-f="notas">Nota a emitir</button><button data-f="todas">Todas</button></div>
+      <div class="tabela-wrap"><table><thead><tr><th>Nº</th><th>Cliente</th><th>Vencimento</th><th>Valor</th><th>Situação</th></tr></thead><tbody id="tab-fat"></tbody></table></div>
+      <p class="sub">Toque numa fatura para tirar o PDF, cobrar no WhatsApp, anotar o pagamento, emitir a nota na Prefeitura e tirar o recibo.</p>
+    </section>
+
+    <!-- TRABALHOS -->
+    <section data-tela="trabalhos" hidden>
+      <header class="th"><h1>Trabalhos realizados</h1><div class="th-acoes"><button class="btn claro" id="publicar-trab">Publicar no site</button><button class="btn" data-novo="trabalho">+ Novo trabalho</button></div></header>
+      <p class="sub">Os marcados "no site" aparecem na página de trabalhos. Depois de mudar, toque em "Publicar no site".</p>
+      <div class="cards-trab" id="cards-trab"></div>
+    </section>
+
+    <!-- AJUSTES -->
+    <section data-tela="ajustes" hidden>
+      <header class="th"><h1>Ajustes</h1></header>
+      <div class="bloco">
+        <h2>Guardar na nuvem (GitHub)</h2>
+        <p class="sub">Os clientes ficam num repositório <b>privado</b> (ninguém de fora vê). Os trabalhos vão para o site público. A chave fica só neste aparelho.</p>
+        <div class="campos">
+          <label>Usuário do GitHub<input id="gh-dono" placeholder="agenciacodel2027"></label>
+          <label>Repositório do site<input id="gh-site" placeholder="agt-site"></label>
+          <label>Repositório dos dados (privado)<input id="gh-dados" placeholder="agt-dados"></label>
+          <label>Chave do GitHub<input id="gh-chave" type="password" placeholder="github_pat_..."></label>
+        </div>
+        <div class="acoes"><button class="btn" id="gh-ligar">Ligar</button><button class="btn claro" id="gh-baixar">Buscar da nuvem agora</button><button class="btn claro" id="gh-desligar">Desligar deste aparelho</button></div>
+        <p class="sub" id="gh-status"></p>
+      </div>
+      <div class="bloco">
+        <h2>Cópia de segurança</h2>
+        <p class="sub">Baixe um arquivo com tudo, ou carregue um arquivo baixado antes.</p>
+        <div class="acoes"><button class="btn claro" id="bk-baixar">Baixar cópia</button><label class="btn claro">Carregar cópia<input type="file" id="bk-carregar" accept=".json" hidden></label><button class="btn claro" id="trocar-senha">Trocar a senha</button></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Gaveta de edição -->
+<div id="gaveta" hidden><div class="fundo"></div><div class="gaveta-corpo" id="gaveta-corpo"></div></div>
+<div id="toast"></div>
+
+<script src="painel.js?v=19"></script>
+<script src="financeiro.js?v=20"></script>
+<script src="extras.js?v=2"></script>
+<script src="cobranca.js?v=2"></script>
+<script src="contratos.js?v=16"></script>
+<script src="arquivo.js?v=1"></script>
+<script src="nota.js?v=1"></script>
+<script>
+// Relógio do topo e janelas que fecham ao trocar de tela
+(function () {
+  const dia = document.getElementById("rl-dia"), hora = document.getElementById("rl-hora");
+  function tic() {
+    const d = new Date();
+    const sem = d.toLocaleDateString("pt-BR", { weekday: "long" });
+    dia.textContent = sem.charAt(0).toUpperCase() + sem.slice(1) + ", " + d.toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric" });
+    hora.textContent = d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+  }
+  tic(); setInterval(tic, 1000);
+  document.getElementById("menu").addEventListener("click", e => { if (e.target.closest("button")) { document.getElementById("gaveta").hidden = true; const c = document.getElementById("ct-fechar"); if (c) c.click(); } }, true);
+})();
+</script>
+<script>
+// Menu organizado por áreas (os módulos acrescentam botões; aqui cada um vai para o seu grupo)
+(function () {
+  const menu = document.getElementById("menu");
+  const grupos = [
+    ["Dia a dia", ["resumo", "agenda", "central"]],
+    ["Vendas", ["funil", "clientes", "pedidos", "contratos"]],
+    ["Dinheiro", ["faturas", "cobranca"]],
+    ["Empresa", ["projetos", "trabalhos", "arquivo", "ajustes"]]
+  ];
+  const nomes = { contratos: "Contratos", arquivo: "Arquivo" };
+  const soltos = [...menu.querySelectorAll("button")];
+  menu.querySelectorAll(".grupo").forEach(g => g.remove());
+  grupos.forEach(([titulo, abas]) => {
+    const g = document.createElement("small"); g.className = "grupo"; g.textContent = titulo; menu.appendChild(g);
+    abas.forEach(a => { const b = soltos.find(x => x.dataset.aba === a); if (!b) return; b.classList.remove("menu-destaque"); if (nomes[a]) { const sel = b.querySelector(".selo-n"); b.textContent = nomes[a]; if (sel) b.appendChild(sel); } menu.appendChild(b); });
+  });
+  soltos.filter(b => !b.parentNode || !grupos.some(([, l]) => l.includes(b.dataset.aba))).forEach(b => menu.appendChild(b));
+  // a central só carrega quando abrir a aba
+  const fr = document.querySelector(".central-frame");
+  menu.querySelector('[data-aba="central"]').addEventListener("click", () => { if (!fr.src) fr.src = fr.dataset.src; });
+})();
+</script>
+<script>if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));</script>
+</body>
+</html>

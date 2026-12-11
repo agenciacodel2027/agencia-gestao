@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agência Gestão e Tecnologia</title>
+<meta name="claude:search" content="Site de uma empresa de tecnologia, gestão e inteligência artificial que reúne várias marcas. Abre com uma central de comando: mapa escuro da região com cidades atendidas, clima e população em tempo real, e as marcas ligadas à sede. Depois mostra o ramo de atuação, IA, integrações, ferramentas, marcas e contato. Visual futurista azul-noite com verde-água.">
+<meta name="description" content="Agência Gestão e Tecnologia: tecnologia, gestão e inteligência artificial em Coromandel/MG. Dona das marcas Pingou, Vazei, FluxoViral, Sariema Notícias, Pulso Eleitoral, Agência Coro, ZapCoro e Radar BR-365.">
+<meta name="theme-color" content="#0B1A2B">
+<link rel="icon" href="marca/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="marca/icone-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,500;100,600;118,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+/* VOICE  central de comando de uma empresa de tecnologia: futurista, precisa, confiante
+   IDEA   a sala de controle: mapa real da região ao vivo, a sede como núcleo, cada marca uma estação conectada
+   PICTURE mapa escuro a toda largura com cidades, linhas de conexão animadas e painéis de dados ao vivo por cima
+   COLOUR noite #0B1A2B dominante, verde-água #2DD4BF da logo como sinal, branco; um âmbar #F5B83D só para alertas
+   TYPE   Archivo larga 800 (combina com a logo) + Inter; números ao vivo em JetBrains Mono
+   LAYOUT logo e título em cima, mapa largo com painel lateral de dados; no celular título, mapa, dados empilhados */
+:root{color-scheme:dark;--bg:#0B1A2B;--bg2:#0F2238;--panel:#102640cc;--ink:#EAF2F8;--soft:#9DB2C7;--teal:#2DD4BF;--teal2:#14B8A6;--navy:#10233A;--line:#1F3A57;--amber:#F5B83D}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-weight:800;font-stretch:118%;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.4vw,42px)}
+h3{font-size:19px;font-stretch:100%;font-weight:600;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit}
+img{max-width:100%}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(44px,6vw,92px);padding-inline:max(5vw,16px)}
+.grid-bg{background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:44px 44px}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+nav{position:sticky;top:0;z-index:1000;background:#0B1A2Bf2;backdrop-filter:blur(8px);padding:12px max(5vw,16px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px}
+.logo{display:block;line-height:0}
+.logo img{height:40px;width:auto}
+.links{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}
+.links a{text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px;color:#c9d8e6}
+.links a:hover,.links a:focus-visible{background:#ffffff10;color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:10px;font-weight:600;text-decoration:none;border:0;font-size:16px;cursor:pointer;white-space:nowrap}
+.btn.go{background:var(--teal);color:#062421}
+.btn.go:hover{background:#5eead4}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px #ffffff4d}
+.btn.ghost:hover{background:#ffffff10}
+a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.hero{padding-bottom:28px}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end;margin-bottom:26px}
+.hero h1{font-size:clamp(34px,4.6vw,56px)}
+.hero h1 span{color:var(--teal)}
+.hero p{color:var(--soft);font-size:17px;max-width:58ch;margin-top:16px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.live{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--soft)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 0 #2dd4bf88;animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px #2dd4bf00}100%{box-shadow:0 0 0 0 #2dd4bf00}}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:14px}
+.kp div{background:var(--bg2);padding:14px}
+.kp strong{display:block;font-size:clamp(22px,2.4vw,30px);color:#fff;line-height:1.1;white-space:nowrap}
+.kp span{font-size:13px;color:var(--soft)}
+.cc{display:grid;grid-template-columns:minmax(0,1fr) 330px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--bg2)}
+#mapa{height:clamp(420px,52vw,560px);background:#0a1624}
+.side{border-left:1px solid var(--line);display:flex;flex-direction:column;max-height:clamp(420px,52vw,560px)}
+.side header{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.side header b{font-size:15px}
+.side header span{font-size:13px;color:var(--soft)}
+.cities{overflow:auto;flex:1}
+.city{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:11px 16px;border-bottom:1px solid #ffffff0d;cursor:pointer;background:none;border-left:3px solid transparent;width:100%;text-align:left;color:inherit;font:inherit}
+.city:hover,.city.on{background:#ffffff08;border-left-color:var(--teal)}
+.city b{font-size:15px;font-weight:600}
+.city .t{font-size:15px;text-align:right;color:#fff}
+.city small{font-size:13px;color:var(--soft)}
+.city small.r{text-align:right}
+.side footer{padding:10px 16px;font-size:12.5px;color:var(--soft);border-top:1px solid var(--line)}
+.leaflet-container{font-family:Inter,sans-serif;background:#0a1624}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#102640;color:#eaf2f8;border:1px solid #2a4a6c}
+.leaflet-popup-content{margin:12px 14px;font-size:14px;line-height:1.45}
+.leaflet-container a.leaflet-popup-close-button{color:#9db2c7}
+.leaflet-control-attribution{background:#0b1a2bcc!important;color:#9db2c7!important;font-size:11px}
+.leaflet-control-attribution a{color:#cfe!important}
+.leaflet-bar a{background:#102640;color:#eaf2f8;border-color:#1f3a57}
+.pin{width:16px;height:16px;border-radius:50%;background:var(--teal);border:3px solid #0B1A2B;box-shadow:0 0 0 2px var(--teal),0 0 18px #2dd4bf}
+.pin.hq{width:24px;height:24px;background:#fff;box-shadow:0 0 0 3px var(--teal),0 0 30px #2dd4bf}
+.flow{stroke-dasharray:6 12;animation:flow 1.6s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-36}}
+.lbl{background:none;border:0;box-shadow:none;color:#fff;font-weight:600;font-size:13px;text-shadow:0 1px 3px #000,0 0 8px #0B1A2B}
+.lbl::before{display:none}
+.leaflet-tooltip-top.lbl{margin-top:-14px}
+@media (prefers-reduced-motion:reduce){.flow,.dot{animation:none}html{scroll-behavior:auto}}
+.sat{background:radial-gradient(ellipse at 30% 40%,#12304f 0,var(--bg) 70%)}
+.satbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.sky svg{width:100%;max-width:520px;display:block;margin:0 auto}
+.sky text{font-family:Inter,sans-serif;font-size:12px;fill:#9db2c7}
+.satloc{color:var(--soft);font-size:15px;margin-top:12px}
+.satk{margin-top:14px}
+.satlist{margin-top:14px;border:1px solid var(--line);border-radius:12px;max-height:300px;overflow:auto}
+.srow{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 14px;border-bottom:1px solid #ffffff0d;font-size:14.5px}
+.srow i{width:10px;height:10px;border-radius:50%}
+.srow span{color:var(--soft);font-family:"JetBrains Mono";font-size:13px;white-space:nowrap}
+.satnote{font-size:12.5px;color:var(--soft);margin-top:10px}
+@media (max-width:860px){.satbox{grid-template-columns:minmax(0,1fr)}}
+.embed nav,.embed .hero .top,.embed section:not(#satelites),.embed footer{display:none}
+.embed .hero{padding:12px;background:none}.embed .sat{padding:28px 12px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:30px}
+.head p{color:var(--soft);max-width:58ch}
+.areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.area{border:1px solid var(--line);background:linear-gradient(180deg,#12294599,#0f223800);border-radius:18px;padding:24px}
+.area svg{width:52px;height:52px;margin-bottom:14px}
+.area h3{font-family:Archivo;font-weight:800;font-stretch:118%;font-size:24px}
+.area p{margin-top:8px;color:var(--soft);font-size:15.5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips span{font-size:13.5px;padding:5px 11px;border-radius:99px;background:#ffffff0d;border:1px solid var(--line);white-space:nowrap}
+.ai{background:linear-gradient(180deg,var(--bg),#0c2236)}
+.ai .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.ai p.lead{color:var(--soft);margin-top:14px;max-width:56ch}
+.agents{display:grid;gap:10px;margin-top:22px}
+.ag{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:start;padding:14px;border:1px solid var(--line);border-radius:12px;background:#ffffff05}
+.ag i{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:#2dd4bf1a;color:var(--teal);font-style:normal;font-weight:700;font-family:"JetBrains Mono"}
+.ag b{display:block}
+.ag span{color:var(--soft);font-size:15px}
+.net{position:relative;height:420px}
+.net svg{position:absolute;inset:0;width:100%;height:100%}
+.net text{font-family:Inter,sans-serif;font-size:13.5px;font-weight:600;fill:#eaf2f8;paint-order:stroke;stroke:#0B1A2B;stroke-width:5px}
+.brands{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.brand{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.brand .row{display:flex;align-items:center;gap:12px}
+.mark{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;font-family:Archivo;font-weight:800;font-size:16px;flex:none}
+.brand small{display:block;color:var(--soft);font-size:13.5px;line-height:1.3}
+.brand p{color:var(--soft);font-size:15px}
+.tag{align-self:flex-start;font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.tag.on{background:#2dd4bf1f;color:#5eead4}
+.tag.dev{background:#f5b83d1f;color:#f7cd72}
+.brand a.more{margin-top:auto;font-weight:600;color:var(--teal);text-decoration:none;min-height:32px;display:flex;align-items:center}
+.brand a.more:hover{text-decoration:underline}
+.tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tool{border:1px solid var(--line);border-radius:16px;padding:22px;background:#ffffff04}
+.tool p{color:var(--soft);font-size:15px;margin-top:6px}
+.tool b{display:block;margin-top:12px;font-size:13px;color:var(--teal);font-weight:600}
+.tool .n{font-family:"JetBrains Mono";color:var(--teal);font-size:13px;margin-bottom:10px;display:block}
+.about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.about p{color:var(--soft);margin-top:14px;max-width:62ch}
+.list{border-top:2px solid var(--teal);margin:0}
+.list div{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.list dt{font-weight:600}
+.list dd{margin:0;color:var(--soft)}
+.contact{background:var(--teal);color:#062421}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.contact p{margin-top:12px;color:#0b3b36}
+.contact .btn{background:#0B1A2B;color:#fff}
+.contact .btn:hover{background:#163252}
+.ways{display:grid;gap:12px}
+.way{display:flex;align-items:center;gap:14px;background:#ffffff40;border-radius:12px;padding:16px;text-decoration:none}
+a.way:hover{background:#ffffff66}
+.way b{display:block}
+.way span{font-size:15px;overflow-wrap:anywhere}
+.way svg{width:30px;height:30px;flex:none}
+footer{background:#07121f;color:#8ea4ba;font-size:14px;padding:28px max(5vw,16px)}
+footer .wrap{display:flex;gap:14px 32px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+footer img{height:30px;width:auto}
+footer a{color:#cfe0ee}
+@media (max-width:1060px){.brands{grid-template-columns:repeat(2,minmax(0,1fr))}.tl,.areas{grid-template-columns:repeat(2,minmax(0,1fr))}.cc{grid-template-columns:minmax(0,1fr) 280px}}
+@media (max-width:860px){.hero .top,.about,.contact .wrap,.ai .wrap{grid-template-columns:minmax(0,1fr)}.links{display:none}nav .btn{margin-left:auto}.cc{grid-template-columns:minmax(0,1fr)}.side{border-left:0;border-top:1px solid var(--line);max-height:none}.cities{max-height:300px}#mapa{height:420px}}
+@media (max-width:600px){.brands,.tl,.areas{grid-template-columns:minmax(0,1fr)}.list div{grid-template-columns:minmax(0,1fr);gap:2px}.logo img{height:32px}nav .btn{padding:0 14px;min-height:42px}#mapa{height:360px}.net{height:340px}.kp strong{font-size:21px}}
+</style>
+</head>
+<body>
+<script>if (/[?&]embed=1/.test(location.search)) document.body.classList.add("embed");</script>
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#inicio"><img src="marca/logo-branco.png" alt="Agência Gestão e Tecnologia"></a>
+    <div class="links"><a href="#central">Central</a><a href="#satelites">Satélites</a><a href="#atuacao">Atuação</a><a href="#ia">IA</a><a href="#marcas">Marcas</a><a href="#ferramentas">Ferramentas</a><a href="painel.html">Área da equipe</a></div>
+    <a class="btn go" href="#contato">Fale com a gente</a>
+  </div>
+</nav>
+
+<header class="hero band grid-bg" id="inicio">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Tecnologia, gestão e <span>inteligência artificial</span> conectando o seu negócio a tudo</h1>
+        <p>Somos a empresa por trás de oito marcas. Criamos sistemas, aplicativos, robôs com IA e cobrança automática, e acompanhamos cada cidade que atendemos em tempo real.</p>
+        <div class="cta">
+          <a class="btn go" href="https://wa.me/5534997211050?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Ag%C3%AAncia%20Gest%C3%A3o%20e%20Tecnologia">Pedir uma proposta</a>
+          <a class="btn ghost" href="#central">Ver a central ao vivo</a>
+        </div>
+      </div>
+      <div>
+        <div class="live"><i class="dot"></i><span>Central ao vivo · <b class="mono" id="relogio">--:--:--</b> em Brasília</span></div>
+        <div class="kp" aria-label="Números ao vivo">
+          <div><strong class="mono" id="k-temp">--</strong><span>agora em Coromandel</span></div>
+          <div><strong class="mono" id="k-pop">--</strong><span>pessoas na região</span></div>
+          <div><strong class="mono">8</strong><span>marcas conectadas</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cc" id="central">
+      <div id="mapa" role="img" aria-label="Mapa da região de Coromandel com as cidades atendidas ligadas à sede"></div>
+      <aside class="side">
+        <header><b>Cidades conectadas</b><span id="atual">carregando dados…</span></header>
+        <div class="cities" id="cities"></div>
+        <footer>Clima: Open-Meteo, ao vivo. População: estimativa oficial do IBGE. Mapa: Esri e OpenStreetMap. Traçado da BR-365 aproximado.</footer>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<section class="band sat" id="satelites">
+  <div class="wrap">
+    <div class="head"><h2>Satélites sobre você agora</h2><p>Calculamos em tempo real, a partir das órbitas públicas (CelesTrak/NORAD), quais satélites estão passando no céu de onde você está: Starlink, Estação Espacial, GPS e meteorologia.</p></div>
+    <div class="satbox">
+      <div class="sky"><svg id="sky" viewBox="0 0 400 400" role="img" aria-label="Céu visto de baixo: centro é o ponto acima da cabeça, borda é o horizonte"></svg></div>
+      <div class="satside">
+        <div class="cta" style="margin-top:0"><button class="btn go" id="geo" type="button">Usar a minha localização</button></div>
+        <p class="satloc" id="satloc">Mostrando o céu de Coromandel/MG.</p>
+        <div class="kp satk">
+          <div><strong class="mono" id="s-all">--</strong><span>satélites acima</span></div>
+          <div><strong class="mono" id="s-star">--</strong><span>Starlink</span></div>
+          <div><strong class="mono" id="s-gps">--</strong><span>GPS</span></div>
+        </div>
+        <div class="satlist" id="satlist"><p class="satloc">Carregando órbitas…</p></div>
+        <p class="satnote">Acima de 10° do horizonte. Posição recalculada a cada 5 segundos. A localização fica só no seu aparelho.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="atuacao">
+  <div class="wrap">
+    <div class="head"><h2>Nosso ramo de atuação</h2><p>Três frentes que trabalham juntas: a tecnologia que faz o negócio funcionar, a gestão que dá resultado e a IA que faz tudo andar sozinho.</p></div>
+    <div class="areas">
+      <article class="area">
+        <svg viewBox="0 0 52 52" aria-hidden="true"><rect x="3" y="8" width="46" height="31" rx="6" fill="#10233A" stroke="#2DD4BF" stroke-width="2"/><path d="M20 18l-6 6 6 6M32 18l6 6-6 6M28 15l-4 18" stroke="#2DD4BF" stroke-width="2.6" fill="none" stroke-linecap="round"/><rect x="18" y="42" width="16" height="4" rx="2" fill="#2DD4BF"/></svg>
+        <h3>Tecnologia</h3><p>Do site ao aplicativo, construímos e mantemos os sistemas da sua empresa.</p>
+        <div class="chips"><span>Sites e lojas</span><span>Aplicativos</span><span>Sistemas sob medida</span><span>Hospedagem e suporte</span><span>Consultoria em TI</span></div>
+      </article>
+      <article class="area">
+        <svg viewBox="0 0 52 52" aria-hidden="true"><rect x="6" y="28" width="9" height="20" rx="2" fill="#10233A" stroke="#2DD4BF" stroke-width="2"/><rect x="21" y="19" width="9" height="29" rx="2" fill="#10233A" stroke="#2DD4BF" stroke-width="2"/><rect x="36" y="9" width="9" height="39" rx="2" fill="#2DD4BF"/><path d="M5 22l14-9 12 5 16-12" stroke="#F5B83D" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>
+        <h3>Gestão</h3><p>Organizamos o dinheiro, os clientes e a divulgação para o negócio dar resultado.</p>
+        <div class="chips"><span>Cobrança Pix, boleto e cartão</span><span>Correspondente bancário</span><span>Publicidade e redes</span><span>Carro de som</span><span>Apoio administrativo</span></div>
+      </article>
+      <article class="area">
+        <svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="20" fill="#10233A" stroke="#2DD4BF" stroke-width="2"/><g fill="#2DD4BF"><circle cx="26" cy="14" r="3.4"/><circle cx="15" cy="32" r="3.4"/><circle cx="37" cy="32" r="3.4"/><circle cx="26" cy="27" r="4.4"/></g><path d="M26 14v13M15 32l11-5 11 5" stroke="#2DD4BF" stroke-width="2"/></svg>
+        <h3>Inteligência artificial</h3><p>Robôs e agentes que atendem, cobram, escrevem e analisam dados por você, 24 horas.</p>
+        <div class="chips"><span>Atendimento no WhatsApp</span><span>Agentes de IA</span><span>Criação de conteúdo</span><span>Análise de dados</span><span>Automação</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band ai" id="ia">
+  <div class="wrap">
+    <div>
+      <h2>IA trabalhando junto com a sua equipe</h2>
+      <p class="lead">Ligamos a inteligência artificial aos canais que você já usa. Ela responde, lembra, cobra e resume, e uma pessoa da equipe acompanha tudo.</p>
+      <div class="agents">
+        <div class="ag"><i>01</i><div><b>Secretária no WhatsApp</b><span>Anota compromissos por texto ou áudio, lembra na hora certa e manda o resumo do dia.</span></div></div>
+        <div class="ag"><i>02</i><div><b>Robô de cobrança</b><span>Gera Pix e boleto, avisa antes do vencimento e confirma o pagamento sozinho.</span></div></div>
+        <div class="ag"><i>03</i><div><b>Criador de conteúdo</b><span>Roteiros, vídeos curtos e calendário de posts para as redes sociais.</span></div></div>
+        <div class="ag"><i>04</i><div><b>Analista de dados</b><span>Lê números, sessões e redes e entrega o que mudou em linguagem simples.</span></div></div>
+      </div>
+    </div>
+    <div class="net" aria-label="Integrações: a IA da Agência conectada a WhatsApp, Instagram, Pix, Google, notas fiscais, planilhas, sites e aplicativos"><svg id="net"></svg></div>
+  </div>
+</section>
+
+<section class="band" id="marcas">
+  <div class="wrap">
+    <div class="head"><h2>Nossas marcas</h2><p>Cada marca resolve um problema. Todas usam a mesma estrutura de tecnologia, IA e gestão da empresa.</p></div>
+    <div class="brands" id="brands"></div>
+  </div>
+</section>
+
+<section class="band grid-bg" id="ferramentas" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><h2>Ferramentas que criamos e usamos</h2><p>Os mesmos sistemas que rodam as nossas marcas ficam à disposição dos clientes.</p></div>
+    <div class="tl" id="tools"></div>
+  </div>
+</section>
+
+<section class="band" id="empresa" style="padding-top:0">
+  <div class="wrap about">
+    <div>
+      <h2>Uma empresa, todas as conexões</h2>
+      <p>A Agência Gestão e Tecnologia nasceu em Coromandel, Minas Gerais, para reunir as marcas de tecnologia que criamos. O cliente tem um único responsável, um único contrato e um atendimento que conhece todas as soluções.</p>
+      <p>Cobranças e pagamentos são feitos em parceria com instituições autorizadas pelo Banco Central. Nós cuidamos da tecnologia e do atendimento; o dinheiro fica sempre em conta regulada.</p>
+    </div>
+    <dl class="list">
+      <div><dt>Razão social</dt><dd>Agência Gestão e Tecnologia Ltda</dd></div>
+      <div><dt>CNPJ</dt><dd id="cnpj"></dd></div>
+      <div><dt>Porte</dt><dd>Microempresa</dd></div>
+      <div><dt>Atividade principal</dt><dd>Intermediação e agenciamento de serviços e negócios</dd></div>
+      <div><dt>Endereço</dt><dd>Rua Ilma Rita Rodrigues, 1526, Jardim Vitória II, Coromandel/MG, 38553-112</dd></div>
+      <div><dt>Atendimento</dt><dd>Segunda a sexta, das 8h às 18h</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="band contact" id="contato">
+  <div class="wrap">
+    <div>
+      <h2>Vamos conectar o seu negócio</h2>
+      <p>Conte o que você precisa. Respondemos no mesmo dia útil com uma proposta.</p>
+      <div class="cta"><a class="btn" href="https://wa.me/5534997211050?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Ag%C3%AAncia%20Gest%C3%A3o%20e%20Tecnologia">Começar no WhatsApp</a></div>
+    </div>
+    <div class="ways">
+      <a class="way" href="https://wa.me/5534997211050"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#0B1A2B"/><path d="M11 10c1-1 2 0 2.6 1.4.4 1-.6 1.6-.4 2.2.8 1.8 2.2 3.2 4 4 .6.2 1.2-.8 2.2-.4C21 17.8 22 19 21 20c-1.6 1.6-4.4 1-7-1.6S9.4 11.6 11 10Z" fill="#2DD4BF"/></svg><div><b>WhatsApp</b><span>(34) 99721-1050</span></div></a>
+      <a class="way" href="mailto:agenciacoro2027@gmail.com"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="7" width="26" height="18" rx="3" fill="#0B1A2B"/><path d="M4 9l12 9 12-9" fill="none" stroke="#2DD4BF" stroke-width="2.2"/></svg><div><b>E-mail</b><span>agenciacoro2027@gmail.com</span></div></a>
+      <div class="way"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c-5 0-9 4-9 9 0 7 9 17 9 17s9-10 9-17c0-5-4-9-9-9Z" fill="#0B1A2B"/><circle cx="16" cy="12" r="3.4" fill="#2DD4BF"/></svg><div><b>Endereço</b><span>Jardim Vitória II, Coromandel/MG</span></div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img src="marca/logo-branco.png" alt="Agência Gestão e Tecnologia">
+    <div><span id="cnpj2"></span> · Coromandel/MG · <a href="painel.html">Área da equipe</a></div>
+    <div>© <span id="ano"></span> Agência Gestão e Tecnologia Ltda</div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/dist/satellite.min.js"></script>
+<script>
+{
+  // CNPJ: preencha quando sair (ex.: "12.345.678/0001-90"). Vazio mostra "em registro".
+  const CNPJ = "";
+  const $ = s => document.querySelector(s);
+  $("#cnpj").textContent = CNPJ || "Em registro na Junta Comercial de MG";
+  $("#cnpj2").textContent = CNPJ ? "CNPJ " + CNPJ : "CNPJ em registro";
+  $("#ano").textContent = new Date().getFullYear();
+  const esc = v => String(v).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+  const fmt = n => n == null ? "—" : n.toLocaleString("pt-BR");
+
+  const tick = () => { $("#relogio").textContent = new Date().toLocaleTimeString("pt-BR", {timeZone:"America/Sao_Paulo"}); };
+  tick(); setInterval(tick, 1000);
+
+  // Cidades atendidas (coordenadas reais)
+  const cities = [
+    {n:"Coromandel", lat:-18.4734, lon:-47.2001, hq:true, big:true, dir:"top"},
+    {n:"Patos de Minas", lat:-18.5789, lon:-46.5181, big:true},
+    {n:"Monte Carmelo", lat:-18.7247, lon:-47.4986, big:true, dir:"left"},
+    {n:"Patrocínio", lat:-18.9437, lon:-46.9926, big:true},
+    {n:"Abadia dos Dourados", lat:-18.4914, lon:-47.3961},
+    {n:"Guimarânia", lat:-18.8442, lon:-46.7903},
+    {n:"Lagamar", lat:-18.1756, lon:-46.8063},
+    {n:"Vazante", lat:-17.9866, lon:-46.9087, big:true},
+    {n:"Douradoquara", lat:-18.4339, lon:-47.6031},
+    {n:"Uberlândia", lat:-18.9128, lon:-48.2755, big:true}
+  ];
+  const br365 = [[-18.9128,-48.2755],[-18.9306,-47.9300],[-18.9600,-47.4600],[-18.9437,-46.9926],[-18.7600,-46.7600],[-18.5789,-46.5181],[-18.3500,-46.2000],[-17.7450,-46.1720]];
+  const WMO = c => c===0?"céu limpo":c<=2?"poucas nuvens":c===3?"nublado":c<=48?"neblina":c<=57?"garoa":c<=67?"chuva":c<=77?"neve":c<=82?"pancadas de chuva":"tempestade";
+
+  const box = $("#cities");
+  const draw = () => {
+    box.innerHTML = cities.map((c,i) => `
+      <button class="city${c.hq?" on":""}" data-i="${i}">
+        <b>${esc(c.n)}${c.hq?" · sede":""}</b><span class="t mono">${c.t==null?"--":Math.round(c.t)+"°C"}</span>
+        <small>${c.pop==null?"população…":fmt(c.pop)+" hab."}</small><small class="r">${c.w==null?"":esc(WMO(c.w))}</small>
+      </button>`).join("");
+    const tot = cities.reduce((s,c)=>s+(c.pop||0),0);
+    $("#k-pop").textContent = tot ? (tot>=1e6 ? (tot/1e6).toLocaleString("pt-BR",{maximumFractionDigits:2})+" mi" : Math.round(tot/1000)+" mil") : "--";
+    const hq = cities[0]; $("#k-temp").textContent = hq.t==null?"--":Math.round(hq.t)+"°C";
+  };
+  draw();
+
+  let map = null, pins = [];
+  if (window.L) {
+    map = L.map("mapa", {zoomControl:true, scrollWheelZoom:false, attributionControl:true}).setView([-18.55,-47.05], 8);
+    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", {maxZoom:16, attribution:'Mapa &copy; Esri, HERE, Garmin, &copy; colaboradores do <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}", {maxZoom:16, opacity:.55}).addTo(map);
+    L.polyline(br365, {color:"#F5B83D", weight:3, opacity:.85, dashArray:"2 8"}).addTo(map).bindTooltip("BR-365 · Radar BR-365", {sticky:true});
+    const hq = cities[0];
+    cities.forEach((c,i) => {
+      if (!c.hq) L.polyline([[hq.lat,hq.lon],[c.lat,c.lon]], {color:"#2DD4BF", weight:2, opacity:.75, className:"flow"}).addTo(map);
+    });
+    cities.forEach((c,i) => {
+      const m = L.marker([c.lat,c.lon], {icon:L.divIcon({className:"", html:`<div class="pin${c.hq?" hq":""}"></div>`, iconSize:c.hq?[24,24]:[16,16]})}).addTo(map);
+      m.bindTooltip(esc(c.n), {permanent:!!c.big, direction:c.dir||"right", offset:c.dir==="left"?[-10,0]:[10,0], className:"lbl"});
+      pins[i] = m;
+    });
+    map.fitBounds(L.latLngBounds(cities.map(c=>[c.lat,c.lon])).pad(0.12));
+  } else {
+    $("#mapa").innerHTML = '<p style="padding:24px;color:#9db2c7">O mapa não carregou. Recarregue a página.</p>';
+  }
+  const pop = i => {
+    const c = cities[i];
+    if (pins[i]) pins[i].bindPopup(`<b>${esc(c.n)}</b>${c.hq?" · sede da Agência":""}<br>${c.t==null?"":Math.round(c.t)+"°C, "+esc(WMO(c.w))+"<br>"}${c.wind==null?"":"Vento "+Math.round(c.wind)+" km/h<br>"}${c.pop==null?"":fmt(c.pop)+" habitantes (IBGE)"}`).openPopup();
+  };
+  box.addEventListener("click", e => {
+    const b = e.target.closest(".city"); if (!b) return;
+    const i = +b.dataset.i;
+    box.querySelectorAll(".city").forEach(x=>x.classList.toggle("on", x===b));
+    if (map) { map.flyTo([cities[i].lat,cities[i].lon], 10, {duration:.8}); setTimeout(()=>pop(i), 850); }
+  });
+
+  // Clima ao vivo (Open-Meteo)
+  const weather = async () => {
+    try {
+      const u = "https://api.open-meteo.com/v1/forecast?latitude=" + cities.map(c=>c.lat).join(",") + "&longitude=" + cities.map(c=>c.lon).join(",") + "&current=temperature_2m,weather_code,wind_speed_10m&timezone=America%2FSao_Paulo";
+      const r = await fetch(u); if (!r.ok) throw 0;
+      let d = await r.json(); if (!Array.isArray(d)) d = [d];
+      d.forEach((x,i) => { if (cities[i] && x.current) { cities[i].t = x.current.temperature_2m; cities[i].w = x.current.weather_code; cities[i].wind = x.current.wind_speed_10m; } });
+      $("#atual").textContent = "atualizado " + new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit",timeZone:"America/Sao_Paulo"});
+      draw();
+    } catch (e) { $("#atual").textContent = "clima indisponível agora"; }
+  };
+  // População (IBGE: busca o código de cada cidade e a estimativa mais recente)
+  const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+  const population = async () => {
+    try {
+      const r = await fetch("https://servicodados.ibge.gov.br/api/v1/localidades/estados/31/municipios"); if (!r.ok) throw 0;
+      const all = await r.json();
+      cities.forEach(c => { const m = all.find(x => norm(x.nome) === norm(c.n)); if (m) c.id = m.id; });
+      await Promise.all(cities.filter(c=>c.id).map(async c => {
+        try {
+          const p = await fetch("https://servicodados.ibge.gov.br/api/v3/agregados/6579/periodos/-1/variaveis/9324?localidades=N6[" + c.id + "]"); if (!p.ok) return;
+          const j = await p.json(); const v = Object.values(j[0].resultados[0].series[0].serie)[0]; if (v) c.pop = +v;
+        } catch (e) {}
+      }));
+      draw();
+    } catch (e) { cities.forEach(c => { if (c.pop == null) c.pop = undefined; }); }
+  };
+  weather(); population(); setInterval(weather, 10*60*1000);
+
+  const brands = [
+    {n:"Pingou", k:"P", c:"#14B8A6", t:"Gestão de pagamentos", d:"Cobrança por Pix, boleto e cartão com robôs que lembram o cliente e dão baixa sozinhos.", s:"on", u:"https://agenciacodel2027.github.io/pingou/versao-claude/"},
+    {n:"Vazei", k:"V", c:"#111827", t:"Corridas e entregas", d:"O aplicativo de corridas e entregas de Coromandel: passageiro, motorista, Pix automático e painel.", s:"on", u:"https://www.appvazei.com.br"},
+    {n:"FluxoViral", k:"F", c:"#DB2777", t:"Conteúdo com IA", d:"Cria roteiros, vídeos curtos e calendário de publicação para as redes sociais.", s:"dev"},
+    {n:"Sariema Notícias", k:"S", c:"#EA580C", t:"Portal de notícias", d:"Notícias da região com painel de redação próprio e espaço para anunciantes locais.", s:"on"},
+    {n:"Pulso Eleitoral", k:"PE", c:"#7C3AED", t:"Análise política", d:"Acompanhamento de sessões, redes e opinião pública para mandatos e campanhas.", s:"dev"},
+    {n:"Agência Coro", k:"AC", c:"#0E7490", t:"Publicidade", d:"Criação, redes sociais, vídeo, carro de som e campanhas para empresas e eventos.", s:"on", u:"https://agenciacoro.com.br"},
+    {n:"ZapCoro", k:"Z", c:"#16A34A", t:"Anúncios no WhatsApp", d:"Divulgação de ofertas e classificados da cidade direto no WhatsApp.", s:"dev"},
+    {n:"Radar BR-365", k:"R", c:"#B45309", t:"Alertas na estrada", d:"Aplicativo de avisos para quem roda na BR-365: trânsito, ocorrências e pontos de atenção.", s:"dev"}
+  ];
+  $("#brands").innerHTML = brands.map(b => `
+    <article class="brand">
+      <div class="row"><span class="mark" style="background:${b.c}">${esc(b.k)}</span><div><h3>${esc(b.n)}</h3><small>${esc(b.t)}</small></div></div>
+      <span class="tag ${b.s}">${b.s==="on"?"Em operação":"Em desenvolvimento"}</span>
+      <p>${esc(b.d)}</p>
+      ${b.u?`<a class="more" href="${esc(b.u)}">Visitar o site →</a>`:`<a class="more" href="#contato">Quero saber mais →</a>`}
+    </article>`).join("");
+
+  const tools = [
+    {h:"Plataforma de gestão", d:"Clientes, atendimentos, pedidos, faturas, contratos e agenda em um só painel.", b:"Usada pela nossa equipe"},
+    {h:"Cobrança automática", d:"Pix, boleto e cartão com aviso ao cliente e baixa do pagamento sem trabalho manual.", b:"Tecnologia Pingou"},
+    {h:"Robô secretária", d:"Agenda e lembretes pelo WhatsApp, por texto ou áudio, com resumo diário.", b:"IA 24 horas"},
+    {h:"Gestão de aluguéis", d:"Imóveis, inquilinos, vencimentos, vistorias e repasses para imobiliárias.", b:"Para imobiliárias"},
+    {h:"Portal com painel de redação", d:"Site de notícias com publicação rápida, banco de imagens e anunciantes.", b:"Tecnologia Sariema"},
+    {h:"Contratos e notas", d:"Propostas, contratos e recibos gerados a partir do pedido, prontos para assinar.", b:"Dentro da plataforma"}
+  ];
+  $("#tools").innerHTML = tools.map((t,i) => `<div class="tool"><span class="n">/${String(i+1).padStart(2,"0")}</span><h3>${esc(t.h)}</h3><p>${esc(t.d)}</p><b>${esc(t.b)}</b></div>`).join("");
+
+  // Rede de integrações
+  const nodes = ["WhatsApp","Instagram","Facebook","Pix e boleto","Google","Notas fiscais","Planilhas","Sites e apps"];
+  const svg = $("#net");
+  const drawNet = () => {
+    const W = svg.clientWidth, H = svg.clientHeight; if (!W || !H) return;
+    const cx = W/2, cy = H/2, rx = Math.min(W/2-70, 230), ry = H/2-36, R = W < 420 ? 34 : 44;
+    let s = `<defs><radialGradient id="g"><stop offset="0" stop-color="#2DD4BF" stop-opacity=".35"/><stop offset="1" stop-color="#2DD4BF" stop-opacity="0"/></radialGradient></defs><circle cx="${cx}" cy="${cy}" r="${R*2.6}" fill="url(#g)"/>`;
+    const pts = nodes.map((n,i) => { const a = -Math.PI/2 + i*2*Math.PI/nodes.length; return {n, x:cx+rx*Math.cos(a), y:cy+ry*Math.sin(a)}; });
+    pts.forEach(p => { s += `<line x1="${cx}" y1="${cy}" x2="${p.x}" y2="${p.y}" stroke="#2DD4BF" stroke-opacity=".25" stroke-width="1.5"/><line class="flow" x1="${cx}" y1="${cy}" x2="${p.x}" y2="${p.y}" stroke="#2DD4BF" stroke-width="2"/>`; });
+    s += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="#10233A" stroke="#2DD4BF" stroke-width="2.5"/><text x="${cx}" y="${cy-3}" text-anchor="middle" style="font-family:Archivo;font-size:${R*0.5}px;font-weight:800">IA</text><text x="${cx}" y="${cy+R*0.42}" text-anchor="middle" style="font-size:11px;fill:#9db2c7;stroke-width:0">da Agência</text>`;
+    pts.forEach(p => {
+      const left = p.x < cx - 4, right = p.x > cx + 4;
+      s += `<circle cx="${p.x}" cy="${p.y}" r="7" fill="#0B1A2B" stroke="#2DD4BF" stroke-width="2.5"/>`;
+      const anchor = left ? "end" : right ? "start" : "middle";
+      const tx = p.x + (left ? -14 : right ? 14 : 0), ty = p.y + (left||right ? 5 : (p.y < cy ? -14 : 24));
+      s += `<text x="${tx}" y="${ty}" text-anchor="${anchor}">${esc(p.n)}</text>`;
+    });
+    svg.innerHTML = s;
+  };
+  const netObserver = new ResizeObserver(drawNet); netObserver.observe(svg); drawNet();
+
+  // Satélites acima do observador (órbitas CelesTrak + satellite.js)
+  const GROUPS = [
+    {g:"starlink", k:"star", c:"#2DD4BF", l:"Starlink"},
+    {g:"stations", k:"est", c:"#FFFFFF", l:"Estação espacial"},
+    {g:"gps-ops", k:"gps", c:"#F5B83D", l:"GPS"},
+    {g:"weather", k:"met", c:"#60A5FA", l:"Meteorologia"}
+  ];
+  let obs = {lat:-18.4734, lon:-47.2001, h:0.9};
+  let sats = [];
+  const sky = $("#sky");
+  const parseTLE = (txt, grp) => {
+    const L = txt.split(/\r?\n/).map(s=>s.trim()).filter(Boolean), out = [];
+    for (let i=0; i+2<L.length; i+=3) {
+      if ( L[i+1][0] !== "1" || L[i+2][0] !== "2") continue;
+      try { out.push({n:L[i], rec:satellite.twoline2satrec(L[i+1], L[i+2]), grp}); } catch(e) {}
+    }
+    return out;
+  };
+  const loadSats = async () => {
+    if (!window.satellite) { $("#satlist").innerHTML = '<p class="satloc">Não foi possível carregar o cálculo de órbitas.</p>'; return; }
+    const res = await Promise.all(GROUPS.map(async G => {
+      // guarda as órbitas por 6 h no aparelho (a CelesTrak bloqueia quem baixa repetido)
+      const key = "agt_tle_" + G.g; let cache = null;
+      try { cache = JSON.parse(localStorage.getItem(key)); } catch(e) {}
+      if (cache && Date.now() - cache.t < 6*3600e3) return parseTLE(cache.txt, G);
+      try {
+        const r = await fetch("https://celestrak.org/NORAD/elements/gp.php?GROUP=" + G.g + "&FORMAT=tle"); if (!r.ok) throw 0;
+        const txt = await r.text(); if (!txt.includes("\n1 ")) throw 0;
+        try { localStorage.setItem(key, JSON.stringify({t:Date.now(), txt})); } catch(e) {}
+        return parseTLE(txt, G);
+      } catch(e) { return cache ? parseTLE(cache.txt, G) : []; }
+    }));
+    sats = res.flat();
+    if (!sats.length) { $("#satlist").innerHTML = '<p class="satloc">As órbitas não responderam agora. Tente de novo em alguns minutos.</p>'; return; }
+    updSky(); setInterval(updSky, 5000);
+  };
+  const updSky = () => {
+    const now = new Date(), gmst = satellite.gstime(now);
+    const og = {latitude:satellite.degreesToRadians(obs.lat), longitude:satellite.degreesToRadians(obs.lon), height:obs.h};
+    const up = [];
+    for (const s of sats) {
+      const pv = satellite.propagate(s.rec, now); if (!pv || !pv.position) continue;
+      const la = satellite.ecfToLookAngles(og, satellite.eciToEcf(pv.position, gmst));
+      const el = la.elevation * 180/Math.PI; if (el < 10) continue;
+      up.push({n:s.n, g:s.grp, el, az:la.azimuth*180/Math.PI, km:la.rangeSat});
+    }
+    up.sort((a,b)=>b.el-a.el);
+    const cnt = k => up.filter(u=>u.g.k===k).length;
+    $("#s-all").textContent = fmt(up.length); $("#s-star").textContent = fmt(cnt("star")); $("#s-gps").textContent = fmt(cnt("gps"));
+    const C = 200, R = 180, pos = u => { const r = R*(90-u.el)/90, a = (u.az-90)*Math.PI/180; return [C + r*Math.cos(a), C + r*Math.sin(a)]; };
+    let s = `<circle cx="${C}" cy="${C}" r="${R}" fill="#0a1624" stroke="#1F3A57"/>`;
+    [60,30].forEach(e => s += `<circle cx="${C}" cy="${C}" r="${R*(90-e)/90}" fill="none" stroke="#1F3A57" stroke-dasharray="3 5"/><text x="${C+4}" y="${C-R*(90-e)/90+14}">${e}°</text>`);
+    s += `<path d="M${C} ${C-R}V${C+R}M${C-R} ${C}H${C+R}" stroke="#1F3A57"/>`;
+    s += `<text x="${C}" y="${C-R-6}" text-anchor="middle">N</text><text x="${C+R+6}" y="${C+4}">L</text><text x="${C}" y="${C+R+16}" text-anchor="middle">S</text><text x="${C-R-6}" y="${C+4}" text-anchor="end">O</text>`;
+    up.slice().reverse().forEach(u => { const [x,y] = pos(u); const big = u.g.k!=="star"; s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${big?4.5:2.6}" fill="${u.g.c}" opacity="${big?1:.85}"><title>${esc(u.n)} · ${Math.round(u.el)}°</title></circle>`; });
+    s += `<circle cx="${C}" cy="${C}" r="4" fill="none" stroke="#fff" stroke-width="1.5"/>`;
+    sky.innerHTML = s;
+    const top = [...up.filter(u=>u.g.k!=="star").slice(0,6), ...up.filter(u=>u.g.k==="star").slice(0,14)].sort((a,b)=>b.el-a.el);
+    $("#satlist").innerHTML = top.length ? top.map(u => `<div class="srow"><i style="background:${u.g.c}"></i><div>${esc(u.n)} <small style="color:#9db2c7">· ${esc(u.g.l)}</small></div><span>${Math.round(u.el)}° · ${fmt(Math.round(u.km))} km</span></div>`).join("") : '<p class="satloc" style="padding:0 14px 12px">Nenhum satélite acima de 10° neste momento.</p>';
+  };
+  $("#geo").addEventListener("click", () => {
+    if (!navigator.geolocation) { $("#satloc").textContent = "Este aparelho não informa a localização."; return; }
+    $("#satloc").textContent = "Pedindo a sua localização…";
+    navigator.geolocation.getCurrentPosition(p => {
+      obs = {lat:p.coords.latitude, lon:p.coords.longitude, h:(p.coords.altitude||0)/1000};
+      $("#satloc").textContent = `Mostrando o céu de onde você está (${obs.lat.toFixed(2)}, ${obs.lon.toFixed(2)}).`;
+      if (sats.length) updSky();
+    }, () => { $("#satloc").textContent = "Localização não autorizada. Mostrando o céu de Coromandel/MG."; }, {enableHighAccuracy:false, timeout:10000});
+  });
+  loadSats();
+}
+</script>
+</body>
+</html>

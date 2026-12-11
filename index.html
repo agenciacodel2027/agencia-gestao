@@ -201,7 +201,7 @@ footer a{color:#cfe0ee}
       <aside class="side">
         <header><b>Cidades conectadas</b><span id="atual">carregando dados…</span></header>
         <div class="cities" id="cities"></div>
-        <footer>Clima: Open-Meteo, ao vivo. População: estimativa oficial do IBGE. Mapa: Esri e OpenStreetMap. Traçado da BR-365 aproximado.</footer>
+        <footer>Clima: Open-Meteo, ao vivo. População: estimativa oficial do IBGE (2025). Mapa: Esri e OpenStreetMap. Traçado da BR-365 aproximado.</footer>
       </aside>
     </div>
   </div>
@@ -339,16 +339,16 @@ footer a{color:#cfe0ee}
 
   // Cidades atendidas (coordenadas reais)
   const cities = [
-    {n:"Coromandel", lat:-18.4734, lon:-47.2001, hq:true, big:true, dir:"top"},
-    {n:"Patos de Minas", lat:-18.5789, lon:-46.5181, big:true},
-    {n:"Monte Carmelo", lat:-18.7247, lon:-47.4986, big:true, dir:"left"},
-    {n:"Patrocínio", lat:-18.9437, lon:-46.9926, big:true},
-    {n:"Abadia dos Dourados", lat:-18.4914, lon:-47.3961},
-    {n:"Guimarânia", lat:-18.8442, lon:-46.7903},
-    {n:"Lagamar", lat:-18.1756, lon:-46.8063},
-    {n:"Vazante", lat:-17.9866, lon:-46.9087, big:true},
-    {n:"Douradoquara", lat:-18.4339, lon:-47.6031},
-    {n:"Uberlândia", lat:-18.9128, lon:-48.2755, big:true}
+    {n:"Coromandel", pop:30209, lat:-18.4734, lon:-47.2001, hq:true, big:true, dir:"top"},
+    {n:"Patos de Minas", pop:170404, lat:-18.5789, lon:-46.5181, big:true},
+    {n:"Monte Carmelo", pop:49637, lat:-18.7247, lon:-47.4986, big:true, dir:"left"},
+    {n:"Patrocínio", pop:94834, lat:-18.9437, lon:-46.9926, big:true},
+    {n:"Abadia dos Dourados", pop:6326, lat:-18.4914, lon:-47.3961},
+    {n:"Guimarânia", pop:8948, lat:-18.8442, lon:-46.7903},
+    {n:"Lagamar", pop:6576, lat:-18.1756, lon:-46.8063},
+    {n:"Vazante", pop:20483, lat:-17.9866, lon:-46.9087, big:true},
+    {n:"Douradoquara", pop:1870, lat:-18.4339, lon:-47.6031},
+    {n:"Uberlândia", pop:768339, lat:-18.9128, lon:-48.2755, big:true}
   ];
   const br365 = [[-18.9128,-48.2755],[-18.9306,-47.9300],[-18.9600,-47.4600],[-18.9437,-46.9926],[-18.7600,-46.7600],[-18.5789,-46.5181],[-18.3500,-46.2000],[-17.7450,-46.1720]];
   const WMO = c => c===0?"céu limpo":c<=2?"poucas nuvens":c===3?"nublado":c<=48?"neblina":c<=57?"garoa":c<=67?"chuva":c<=77?"neve":c<=82?"pancadas de chuva":"tempestade";
